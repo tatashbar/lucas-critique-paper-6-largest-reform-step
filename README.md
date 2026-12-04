@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 4 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24848460 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24848461 .
+
 This is Paper 6 of the series "Policy-Rule Counterfactuals after the Lucas Critique".
 
 ## What this is

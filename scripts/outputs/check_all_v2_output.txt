@@ -1,0 +1,45 @@
+process priority: below normal
+python 3.11.0  seeds: {'T1': 126101, 'T2': 126102, 'LP': 126103, 'T3b': 126104, 'T3c': 126105, 'T4': 126106, 'P5': 126107}
+
+== Theorem 1 (sharp interval; known result), exact, three kinds of metric ==
+   instances: 240  coverage: {'line': 80, 'plane(max norm)': 80, 'tree(path metric)': 80, 'k=1': 101, 'data at 0 or 1': 109, 'L=0': 33, 'truncation active': 150}
+
+== Theorem 2 (finite samples, one state; instance of a known theory) ==
+   instances: 300  largest ratio upper/lower found: 5.6569 (4 sqrt 2 = 5.6569)
+   sup of KL/a^2 on (0, 1/4]: 8.788898 (8 ln 3 = 8.788898)
+   Le Cam step: exact total variation below 1/2 on 5 small designs
+
+== Theorem 3 (a): the Lobel-Parr inequality in the form used, and its first-order corollary; exact ==
+   random pairs of environments: 400  largest (difference)/N: 1.0000
+   Lipschitz families: 150  largest |V - U|/B: 1.0000
+
+== Theorem 3 (b): joint construction (reward and leak at once), exact ==
+   draws: 300  coverage: {'L_r d >= 1/2': 174, 'L_P d >= 1': 127, 'L_r = 0': 19, 'L_P = 0': 38, 'k=1': 131, 'states > 2': 172}
+
+== Theorem 3 (c): R_id = rho_J; the plug-in has worst error B(d) <= 2 rho_J ==
+   exact grid points: 1820  and 4000 random points
+   two-state boxes: 250 (worst data in 63 of them): largest radius/rho_J = 1.0000
+   general environments: 8624 compatible pairs, largest gap/(2 rho_J) = 0.7981
+   search (300000 points): largest B/rho_J = 2.0000, largest min(c, B)/rho_J = 2.0000 (bound 2)
+
+== Theorem 4 (generative samples) ==
+   l1 deviation inequality: 154 cases enumerated, largest tail/bound = 0.8244
+   Hoeffding: largest tail/bound = 0.8244
+   Monte Carlo (3 families, 300 runs each, n=200, eta=0.10): violations 0, largest error/bound = 0.2155
+   third term, example (|St|=3, |Ac|=2, n=50, L_r=1, d=(0.1,0.3), delta=0.9): 0.5510
+
+== Proposition 5 (how far one step can go), exact ==
+   draws: 3000  branches of s*: {'B': 2065, 'C': 376, 'infinite': 559}  branches of s_plug: {"B'": 2376, "C'": 177, 'infinite': 447}
+   part (e): 200 draws on the three kinds of metric
+
+== Numbers of the worked examples ==
+   one state: D_{1/4} = 0.15 exactly; second case 0.132118
+   two states: R_id = rho_J = 45/29 = 1.5517; plug-in B = 90/49 = 1.8367; first-order Gam = 9/4 = 2.25; B/rho_J = 1.1837
+   step example 1: s* = 2/361 = 0.005540 (181 steps for length 1), s_plug = 4/741 = 0.005398 (186 steps), L_P s* = 1/361
+   step example 2: s* = 2/1889 = 0.001059 (945 steps), s_plug = 4/3877 = 0.001032 (970 steps); with L_r = 0: s* = 2/1881 (941 steps)
+   first-order formula for example 2: 0.001006 (exact 0.001059)
+
+== Summary ==
+   checks by group: {'T1': 1681, 'T2': 26050, 'LP': 17105, 'T3a': 334, 'T3b': 7557, 'T3c': 32354, 'T4': 6600, 'P5': 182387, 'P5(e)': 1455, 'EX': 14}
+   distinct check names: 112  total checks: 275537  failures: 0
+CHECK V2: ALL PASSED

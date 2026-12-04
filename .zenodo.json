@@ -1,0 +1,35 @@
+{
+  "title": "Policy-Rule Counterfactuals after the Lucas Critique, Paper 6: The largest reform step that can be evaluated in advance",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>When the economy reacts to the policy rule in force, how large a reform can be evaluated before it is tried? We study the question in finite Markov decision processes whose rewards and transitions depend on the rule deployed and change by at most L_r and L_P per unit of distance between rules. If the environments under the rules already tried are known exactly, the value of a new rule at distance d from the nearest of them can be evaluated with worst-case error exactly rho_J(d), a closed form, and no better (two or more states); with any finite amount of data the error is at least this. So the value of a new rule can be vouched for in advance, within a tolerance eps, only for a step of length at most s*(eps), also a closed form: about eps (1 - delta)^2 / ((1 - delta) L_r + delta L_P / 2) for small eps, with delta the discount factor. On a line a reform of length D needs exactly ceil(D / s*) deployments (the target included; s* finite), and plans that adapt to the data need as many in the worst case. Data from the rules already tried cannot lengthen the step, and the step shrinks with the horizon. Most parts are known. That projections are reliable only near observed policy, and rest on a priori restrictions beyond it, is Sims (1982, pp. 118-122); gradualism from parameter uncertainty is Brainard (1967) and Sack (1998); the two-environment example and the tight simulation bound are Lobel and Parr (2024); the one-state interval and the finite-sample theory are known. Ours are the exact identification error in the policy-dependent class and the exact largest certifiable step with the step count; both are short corollaries of known results, and no new technique is claimed. The bounds L_r, L_P are not observed; the result certifies values before deployment and is not an optimal reform path; it is a worst case over the class; the environment is assumed to depend only on the rule in force. The results have not yet been peer reviewed.</p><p><strong>Status.</strong> All statements are proved in the paper. Every formula of a statement is also checked by two programs written independently of each other, in exact rational arithmetic wherever the statement is rational (275,537 and 346,273 checks, no failure); the programs and their saved outputs are in the package. Theorems 1, 2, 3 (a) and 4 are known results or are assembled from known results, and the paper gives the sources. The two statements that are the paper's own (the exact identification error of Theorem 3 (c), built on the two-environment construction of Theorem 3 (b), and the largest certifiable step with the step count of Proposition 5) are short corollaries of known results; they were not found in what was read, which is not a proof of absence, and novelty is not established. The paper lists what was read in full, in part and not at all; several classical sources are cited through the works that describe them. The exact statements assume exact knowledge of the environments already deployed; with finite samples only the lower side is proved. The bounds L_r and L_P are not observed. The result is a worst case over a Lipschitz class, certifies values before deployment and is not an optimal reform path; the environment is assumed to depend only on the rule in force; choosing a policy (regret) is not treated. The Markov decision process is a stylised stand-in for an economy: no model is estimated and there is no real data.</p><p><strong>How this work was carried out.</strong> This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set the standards of verification, and required independent re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to write the programs, to run the computations and to draft the text. The proofs and the survey of the literature were each read again independently; these readings relied on the same AI system and may therefore share blind spots. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>This is Paper 6 of the series \"Policy-Rule Counterfactuals after the Lucas Critique\". Paper 1: https://doi.org/10.5281/zenodo.24672023 . Paper 2: https://doi.org/10.5281/zenodo.24672186 . Paper 3: https://doi.org/10.5281/zenodo.24672313 . Paper 4: https://doi.org/10.5281/zenodo.24684401 . Paper 5: https://doi.org/10.5281/zenodo.24702961 .</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "Lucas critique",
+    "policy counterfactuals",
+    "policy rules",
+    "gradualism",
+    "policy reform",
+    "partial identification",
+    "performative reinforcement learning",
+    "off-policy evaluation",
+    "simulation lemma",
+    "macroeconomic policy"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24672023",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0"
+}

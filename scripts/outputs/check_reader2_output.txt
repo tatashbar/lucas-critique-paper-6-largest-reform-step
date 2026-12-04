@@ -1,0 +1,77 @@
+check_reader2.py, second check of the statements of the paper
+start (UTC): 2026-12-04 22:45:33
+python: 3.11.0  platform: win32  pid: 8472
+priority class after SetPriorityClass: 0x4000 (0x4000 = BELOW_NORMAL)
+seeds: {'A': 4120401, 'B': 4120402, 'C': 4120403, 'D': 4120404, 'E': 4120405, 'F': 4120406, 'G': 4120407, 'H': 4120408, 'J': 4120410}
+
+=== A. Section 1: N(a, x), facts N1, N2, N3, identities
+  the first bound of (N3), N <= 1/(1-delta), FAILS for a > 1 (e.g. N(2,0) = 2/(1-delta)); the paper states this bound for a <= 1 only
+
+=== B. Theorem 3 (a): |V - V'| <= N(a, x); proof steps; attained
+  largest ratio |V-V'| / N(a,x) over random pairs: 1.0
+  exhaustive 2-state grid, delta = 1/4 : pairs 25200 violations 0 largest ratio 1
+  exhaustive 2-state grid, delta = 9/10 : pairs 25200 violations 0 largest ratio 1
+  hill climbing (120 starts, 3 states, floating point): largest ratio found 1.0
+
+=== C. Theorem 3 (b): the joint construction on metric spaces
+  instances: 900  metrics used: {'line': 129, 'plane-l1': 129, 'plane-max': 129, 'random-shortest-path': 129, 'star': 128, 'hamming-cube': 128, 'discrete': 128}
+  distinct regime patterns (Lr=0, Lr d>=1/2, LP=0, LP d>=1, LP d>=2, one deployment): 24
+
+=== D. Theorem 3 (c): R_id = rho_J(d), upper side (random pairs compatible with random data)
+  pairs of compatible environments: 10500  largest gap / (2 rho_J): 1.0  metrics: {'line': 65, 'plane-l1': 65, 'plane-max': 64, 'random-shortest-path': 64, 'star': 64, 'hamming-cube': 64, 'discrete': 64}
+
+=== D2. Theorem 3 (c): two states, one action: the identified set is a box; exact radius
+  delta 9/10 L_r d 1/4 L_P d 1/2 : largest radius over 625 data points = 50/11 = rho_J: True
+  delta 1/2 L_r d 0 L_P d 1 : largest radius over 625 data points = 1/2 = rho_J: True
+  delta 9/10 L_r d 1/8 L_P d 2 : largest radius over 626 data points = 37/8 = rho_J: True
+  delta 1/3 L_r d 1/2 L_P d 1/4 : largest radius over 626 data points = 3/4 = rho_J: True
+  delta 19/20 L_r d 1/4 L_P d 0 : largest radius over 625 data points = 5 = rho_J: True
+  delta 9/10 L_r d 3/8 L_P d 3/2 : largest radius over 626 data points = 39/8 = rho_J: True
+
+=== E. Theorem 3 (c): plug-in error exactly B(d); the chain; the factor 2
+  points of the chain: 7089  largest B / rho_J: 2
+  remark (iii): one state, action-dependent rewards: sharp set (per unit of 1/(1-delta)) (Fraction(3, 5), Fraction(3, 5))  intersection of U +- B: (Fraction(1, 2), Fraction(7, 10))
+
+=== F. Theorem 4: the three lines; constants; concentration by enumeration; lower bound
+  Hoeffding cases: 336  l1-deviation cases: 408 (enumeration; not a proof of the cited inequality)
+
+=== G. Proposition 5 (a), (b), (c): closed forms against an independent solution
+  sensitivity: first formula used on the second branch differs in 568 of 568 cases; second on the first branch in 2696 of 2696
+  cases: 6194
+  branches of s*    : {'branch boundary (both formulas)': 136, 'first': 3135, 'inf: L_r=0, tau=delta': 48, 'inf: L_r=0, tau>delta': 505, 'inf: L_r=L_P=0': 718, 'inf: eps>=c': 1084, 'second': 568}
+  branches of s_plug: {'branch boundary (both formulas)': 36, 'first': 3997, 'inf: L_r=0, tau=2delta': 19, 'inf: L_r=0, tau>2delta': 209, 'inf: L_r=L_P=0': 718, 'inf: eps>=c': 1084, 'second': 131}
+
+=== H. Proposition 5 (d): number of steps, brute force on small spaces
+  line instances with equality: 120  general metric instances: 86
+
+=== H2. Proposition 5 (e): one constant environment; steps certified by the data
+  metrics used: {'line': 58, 'plane-l1': 57, 'plane-max': 57, 'random-shortest-path': 57, 'star': 57, 'hamming-cube': 57, 'discrete': 57}  brute-force searches under E0: 71 of which the target was reached: 21
+
+=== I. Numbers of the examples (Sections 4 and 6), exact
+  Example 1: s* = 2/361  steps 181  s_plug = 4/741  steps 186
+  Example 2: s* = 2/1889  steps 945  s_plug = 4/3877  steps 970  no rewards: 2/1881 941  first order: 0.001006036217303823  ratio Ex1/Ex2: 5.232686980609419
+  Section 6: rho_J = 45/29  B = 90/49  Gam = 9/4
+
+=== J. Theorems 1 and 2 with a general metric; Section 5 remark
+  Theorem 1 instances: 500, metrics: {'line': 72, 'plane-l1': 72, 'plane-max': 72, 'random-shortest-path': 71, 'star': 71, 'hamming-cube': 71, 'discrete': 71}
+  Theorem 1 brute-force instances (non-line metrics): 60
+  exact total-variation designs: 40
+  Section 5: two-state extension and line interpolation hold on all draws; a 3-state, 4-point example where a member of C does not extend
+
+=== summary
+  A. Section 1: N(a, x), facts N1, N2, N3, identities                                                66462
+  B. Theorem 3 (a): |V - V'| <= N(a, x); proof steps; attained                                       60371
+  C. Theorem 3 (b): the joint construction on metric spaces                                          11730
+  D. Theorem 3 (c): R_id = rho_J(d), upper side (random pairs compatible with random data)           24900
+  D2. Theorem 3 (c): two states, one action: the identified set is a box; exact radius               17015
+  E. Theorem 3 (c): plug-in error exactly B(d); the chain; the factor 2                              10583
+  F. Theorem 4: the three lines; constants; concentration by enumeration; lower bound                20394
+  G. Proposition 5 (a), (b), (c): closed forms against an independent solution                      102607
+  H. Proposition 5 (d): number of steps, brute force on small spaces                                   488
+  H2. Proposition 5 (e): one constant environment; steps certified by the data                       19545
+  I. Numbers of the examples (Sections 4 and 6), exact                                                  19
+  J. Theorems 1 and 2 with a general metric; Section 5 remark                                        12159
+  total checks: 346273  failures: 0
+  below-normal priority took effect: True
+end (UTC): 2026-12-04 22:48:16  seconds: 163.2
+READER2 CHECK: ALL PASSED

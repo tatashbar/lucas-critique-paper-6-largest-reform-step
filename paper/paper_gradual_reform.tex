@@ -1,0 +1,1074 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Fonts: Latin Modern with T1 encoding if the package is installed; otherwise the default Computer Modern
+% fonts. Build with: pdflatex --disable-installer (twice).
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\hyphenation{Mend-ler Ja-ga-dee-san Tri-an-ta-fyl-lou Ra-da-no-vic Woz-nia-kow-ski Wa-sil-kow-ski Ber-ken-kamp Econo-met-rica}
+
+% Number of the paper in the series (given by the series order of publication).
+\newcommand{\papernum}{6}
+\newcommand{\papersubtitle}{The largest reform step that can be evaluated in advance}
+\newcommand{\paperdate}{4 December 2026}
+
+\newcommand{\St}{\mathcal{S}}
+\newcommand{\Ac}{\mathcal{A}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\lam}{\lambda}
+\newcommand{\lams}{\lambda^*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\Rid}{R_{\mathrm{id}}}
+\newcommand{\splug}{s_{\mathrm{plug}}}
+\newcommand{\cE}{\mathcal{E}}
+\newenvironment{stmt}[1]{\par\medskip\noindent\textbf{#1.}\itshape\ }{\par\medskip}
+\newenvironment{pf}[1]{\par\smallskip\noindent\textit{Proof of #1.}\ }{\hfill$\square$\par\smallskip}
+
+\title{Policy-Rule Counterfactuals after the Lucas Critique, Paper~\papernum:\\
+\papersubtitle}
+\author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
+those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
+IMF management.}}
+\date{Version v1.0, \paperdate}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Policy-Rule Counterfactuals after the Lucas Critique, Paper \papernum: \papersubtitle}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When the economy reacts to the policy rule in force, how large a reform can be evaluated before it is
+tried? We study the question in finite Markov decision processes whose rewards and transitions depend
+on the rule deployed and change by at most $L_r$ and $L_P$ per unit of distance between rules. If the
+environments under the rules already tried are known exactly, the value of a new rule at distance $d$
+from the nearest of them can be evaluated with worst-case error exactly $\rho_J(d)$, a closed form, and no better (two or more states); with any finite amount of data the error is at least this. So the value of a new rule
+can be vouched for in advance, within a tolerance $\eps$, only for a step of length at most
+$s^*(\eps)$, also a closed form: about $\eps(1-\delta)^2/((1-\delta)L_r+\delta L_P/2)$ for small
+$\eps$, with $\delta$ the discount factor. On a line a reform of length $D$ needs exactly
+$\lceil D/s^*\rceil$ deployments (the target included; $s^*$ finite), and plans that adapt to the data
+need as many in the worst case. Data from the rules already tried cannot lengthen the step, and the
+step shrinks with the horizon. Most parts are known. That projections are reliable only near observed
+policy, and rest on a priori restrictions beyond it, is Sims (1982, pp.~118--122); gradualism from
+parameter uncertainty is Brainard (1967) and Sack (1998); the two-environment example and the tight
+simulation bound are Lobel and Parr (2024); the one-state interval and the finite-sample theory are
+known. Ours are the exact identification error in the policy-dependent class and the exact largest
+certifiable step with the step count; both are short corollaries of known results, and no new
+technique is claimed. The bounds $L_r$, $L_P$ are not observed; the result certifies values before
+deployment and is not an optimal reform path; it is a worst case over the class; the environment is
+assumed to depend only on the rule in force. The results have not yet been peer reviewed.
+\end{abstract}
+
+\section{Introduction}
+
+A central bank has followed one policy rule for many years and considers a reform: a different rule,
+for instance one that responds more strongly to inflation. Before the new rule is adopted, its value
+has to be assessed from data produced under the old rule. The critique of Lucas (1976) says why this
+is hard: households and firms react to the rule in force, so relations estimated under the old rule
+need not hold under the new one. This paper, the sixth of a series on counterfactuals under a new
+policy rule (Atashbar 2026a, 2026b, 2026c, 2026d, 2026e), asks a quantitative version of the
+question. Suppose that all one is willing to assume about the reaction of the economy is a bound on
+its speed: when the rule moves by a distance $d$, period payoffs move by at most $L_rd$ and the laws
+of motion by at most $L_Pd$. How large a reform can then be evaluated, within a given tolerance,
+before it is tried?
+
+The framework is a finite Markov decision process whose rewards and transition probabilities (the
+\emph{environment}) depend on the policy deployed, as in performative prediction and performative
+reinforcement learning (Perdomo et al.\ 2020; Mandal, Triantafyllou and Radanovic 2023; Basu et al.\
+2026). Rules are points of a metric space. The leading case is a line: the rules $\lam\in[0,1]$ are
+mixtures between the old rule and the proposed one, and $\lam$ is the size of the reform. This is the
+example of Sims (1982, pp.~119--120), who describes policy as a mixture of two views with a weight
+that moves over time. The Markov decision process is a stylised stand-in for the economy as the
+evaluator sees it; no model of an economy is estimated here, and the numbers below are illustrations.
+
+\paragraph{The result in words.} Data from a rule already tried, however plentiful, describe the
+economy under that rule. Evaluating the new rule with them answers the question ``what would the new
+rule deliver if the economy went on behaving as under the old one''. We call this the decoupled value; it is what off-policy evaluation estimates. It is not the value of the new rule in the economy that the new rule brings about. That value we call the performative value.
+
+The limit of what past rules reveal is exact (Section~\ref{sec:limit}). There are two economies, both
+within the speed bounds, that behave identically under every rule already tried and differently under
+the new rule (Theorem~3\,(b)). No data set from the rules already tried, of any size, tells them
+apart. When the environments under the rules already tried are known exactly, the smallest worst-case
+error of any evaluation of a new rule at distance $d$ from the nearest of them is exactly
+\[
+\rho_J(d)=\frac{(1-\delta)\min\{L_rd,\tfrac12\}+\tfrac{\delta}{2}\min\{L_Pd,1\}}
+{(1-\delta)\bigl(1-\delta+\delta\min\{L_Pd,1\}\bigr)}
+\]
+(Theorem~3\,(c)), for every initial distribution and every state space with at least two states; with
+any finite amount of data from those rules the error is at least this. Evaluating the new rule in the
+nearest environment already observed has worst-case error at most twice this, and the factor 2 is
+reached. All these terms vanish when the environment does not depend on the rule.
+
+Gradualism follows for a policymaker who wants the value of each step known before it is taken (Section~\ref{sec:step}). Call a step certifiable if the value of the new rule can
+be stated, before the rule is deployed, with an error of at most $\eps$ whatever the economy in the
+class. A step is certifiable exactly when its length is at most $s^*(\eps)$, which has a closed form
+(Proposition~5); for small $\eps$ it is about $\eps(1-\delta)^2/((1-\delta)L_r+\delta L_P/2)$. A
+reform of length $D$ therefore needs at least $\lceil D/s^*\rceil$ deployments, and on a line exactly
+that many (the target included; $s^*$ finite). A plan that chooses each step after seeing the environments deployed so far needs as many in the worst case: for every length above $s^*$ there is an economy in which the data never certify a step of that length or more. More data from the rules already tried do not lengthen the step. Through
+transitions the step shrinks like $(1-\delta)^2$ for a fixed error in value units, and like
+$1-\delta$ for a fixed share of the value range, so it shrinks with the horizon.
+
+An illustration (Example~1 of Section~\ref{sec:step}): annual discounting, $\delta=0.95$; period
+payoffs that do not react ($L_r=0$); transition probabilities that may move by at most $1/2$ in
+$\ell_1$ over the whole reform ($L_P=1/2$, $D=1$); tolerance $2.5$ percent of the value range (the value range is $1/(1-\delta)=20$ period payoffs, so the tolerance is half a period payoff). Then
+$s^*=2/361$, about half a percent of the reform, and on a line exactly 181 deployments are needed.
+
+\paragraph{What is known and what is ours.} The idea is old. That the effects of a policy can be
+projected reliably only for actions close to those already observed, and that beyond them the answer
+rests on a priori restrictions rather than data, is Sims (1982, pp.~118--122). Gradualism from
+parameter uncertainty is Brainard (1967) and Sack (1998). The two-environment example and the tight
+simulation bound that we use are Lobel and Parr (2024). The one-state interval and the finite-sample
+theory are known (Section~\ref{sec:one}). Ours are two statements: the exact identification error in
+the policy-dependent class (their example placed so that the two environments agree at every rule
+already tried, and the two sides meeting), and the exact largest certifiable step with the step
+count. Both are short corollaries of known results. No new technique is claimed. We did not find the
+two statements in what was read; that is not a proof of absence. Section~\ref{sec:known} gives the
+credits statement by statement and says what was read.
+
+\paragraph{Limits.} The bounds $L_r$ and $L_P$ are not observed: the environments already observed
+give lower bounds for them, never upper bounds. The result certifies values before deployment; it is
+not an optimal reform path, and a policymaker who accepts risk can take longer steps. It is a worst
+case over the class. The environment is assumed to depend only on the rule in force; Sims (1982,
+p.~122) warns that a sequence of individually ordinary actions can be unprecedented if its time
+pattern is unusual, and such path dependence is not covered. The exact statements assume exact
+knowledge of the environments already deployed; finite samples only add error. Choosing a policy
+(regret) is not treated. The results have not yet been peer reviewed.
+
+\paragraph{Plan and numbering.} Section~\ref{sec:setting} gives the setting.
+Section~\ref{sec:limit} proves the limit of what past rules reveal (Theorem~3).
+Section~\ref{sec:step} derives the largest step (Proposition~5) and says what it is not.
+Section~\ref{sec:grad} relates it to the gradualism literature. Section~\ref{sec:one} states the
+known results for one state and for finite samples (Theorems~1, 2 and~4; proofs in the Appendix).
+Section~\ref{sec:notions} compares three notions of evaluation and gives worked examples.
+Sections~\ref{sec:known} and~\ref{sec:limits} give credits, status and limitations. The statements
+keep the numbers they have in the accompanying programs, which follow the logical order (one state,
+then several states, then the step); Theorem~3 and Proposition~5 therefore appear before Theorems~1,
+2 and~4. Every number of the examples is produced by a program in the accompanying package.
+
+\section{Setting}\label{sec:setting}
+
+\paragraph{Policies.} A set $\Lam$ of stationary policies on a finite state space $\St$ and a finite
+action space $\Ac$, with a metric $\rho$ on $\Lam$. We write $\pi_\lam$ for the policy $\lam$; we
+say ``policy'' and ``rule'' interchangeably, and ``deployed'' for ``tried''. States are denoted $s$
+and actions $b$. The leading case is a one-parameter path, $\Lam=[0,1]$ with
+$\rho(\lam,\lam')=|\lam-\lam'|$ (for instance mixtures between two rules; $\lam$ is the size of a
+reform). No proof below uses that $\Lam$ is a line, except where this is said (Proposition~5\,(d),
+the ``if'' part, and the remark on the sharp set in Section~\ref{sec:notions}).
+
+\paragraph{Environment map.} Deploying $\pi_\lam$ induces rewards $r_\lam(s,b)\in[0,1]$ (expected
+values) and a transition kernel $P_\lam(\cdot\mid s,b)$. The class $\cE(L_r,L_P)$ consists of all
+maps $\lam\mapsto(r_\lam,P_\lam)$ with
+\[
+|r_\lam(s,b)-r_{\lam'}(s,b)|\le L_r\,\rho(\lam,\lam'),\qquad
+\nrm{P_\lam(\cdot\mid s,b)-P_{\lam'}(\cdot\mid s,b)}_1\le L_P\,\rho(\lam,\lam')
+\]
+for all $s,b,\lam,\lam'$. $L_r=L_P=0$ is a fixed environment. The map is \emph{memoryless}: the
+environment depends on the policy currently deployed only, not on the history of deployments. If it
+depends on the history, that history must be made part of the state; this is not done here.
+
+The class restricts the environment as a function of the point $\lam$ of the metric space. The metric
+is a modelling choice; the results depend on it only through the products $L_r\rho$ and $L_P\rho$.
+
+\paragraph{Values.} For a policy $\pi$ and an environment $M=(r,P)$, $V(\pi;M)$ is the expected
+discounted reward from the initial distribution $\mu$, with discount factor $\delta\in(0,1)$, not
+normalised: values lie in $[0,1/(1-\delta)]$. $V_s(\pi;M)$ is the value from state $s$. The target is
+the \emph{performative value} $V(\lams)=V(\pi_{\lams};M_{\lams})$. The \emph{decoupled value}
+$U(\lams,\lam)=V(\pi_{\lams};M_\lam)$ is the value of the new policy in the environment of a deployed
+one; it is what off-policy evaluation estimates.
+
+\paragraph{Data.} Deployed policies $\lam_1,\dots,\lam_k$ ($k\ge1$); $\lams$ is not among them;
+$d_j=\rho(\lams,\lam_j)$ and $d=\min_jd_j>0$. Data come from the deployed policies only. Three data
+models are used: (D0) the environments $M_{\lam_j}$ are known exactly (unlimited data with full
+coverage); (D1) the one-state case, with $n_j\ge1$ independent Bernoulli rewards with mean
+$m(\lam_j)$ under deployment $j$; (D2) $n$ independent draws of the reward (in $[0,1]$) and of the
+next state for every state-action pair under each deployment (generative access).
+
+\paragraph{What the evaluator knows.} $\pi_{\lams}$, $\mu$, $\delta$, the distances $d_j$, and the
+constants $L_r$, $L_P$ ($L$ in the one-state case). The target need not lie between deployed
+policies, and one deployment is enough for every statement.
+
+\paragraph{Estimand and criterion.} $V(\lams)$; worst-case error over the class.
+
+\paragraph{Notation used throughout.} For $0\le a,x\le1$ and $t\ge0$,
+\begin{align*}
+N(a,x)&=\frac{(1-\delta)a+\delta x}{(1-\delta)(1-\delta+\delta x)}
+=\frac{1}{1-\delta}-\frac{1-a}{1-\delta(1-x)},\\
+B(t)&=N\bigl(\min\{L_rt,1\},\,\min\{L_Pt/2,1\}\bigr),\\
+\Gam(t)&=\min\Bigl\{\frac{1}{1-\delta},\ \frac{L_rt}{1-\delta}+\frac{\delta L_Pt}{2(1-\delta)^2}\Bigr\},\\
+\rho_r(t)&=\frac{\min\{1/2,\,L_rt\}}{1-\delta},\\
+\rho_P(t)&=\frac{\delta e}{2(1-\delta)(1-\delta+\delta e)},\qquad e=\min\{L_Pt,1\},\\
+\rho_J(t)&=\frac{(1-\delta)u+\delta e/2}{(1-\delta)(1-\delta+\delta e)},\qquad
+u=\min\{L_rt,1/2\},\ \ e=\min\{L_Pt,1\},\\
+c&=\frac{1}{2(1-\delta)}\qquad\text{(half the value range).}
+\end{align*}
+In words: $N(a,x)$ is the largest difference in value between two environments whose rewards differ
+by at most $a$ and whose transition rows differ by at most $2x$ in $\ell_1$ (Theorem~3\,(a)); $B(t)$ is the same bound for the environments of two policies at distance $t$; $\Gam(t)$ is its first-order form; $\rho_r$ and
+$\rho_P$ are the errors that the reward channel and the transition channel cause separately, and
+$\rho_J$ is their joint error.
+
+Three facts about $N$ are used several times; for them $N$ is defined by its first form for all
+$a,x\ge0$.
+\begin{itemize}\itemsep0pt
+\item[(N1)] $N$ is nondecreasing in $a$ always, and nondecreasing in $x$ when $a\le1$: by the second
+form, the derivative in $x$ is $\delta(1-a)/(1-\delta+\delta x)^2$; for $a>1$ it is strictly
+decreasing in $x$, so the restriction is needed.
+\item[(N2)] $N$ is subadditive: $N(a_1+a_2,x_1+x_2)\le N(a_1,x_1)+N(a_2,x_2)$, because
+\[
+N(a,x)=\frac{a}{1-\delta+\delta x}+\frac{\delta x}{(1-\delta)(1-\delta+\delta x)}
+\]
+and each denominator only grows when $x_i$ is replaced by $x_1+x_2$.
+\item[(N3)] $N(a,x)\le a/(1-\delta)+\delta x/(1-\delta)^2$ always, by the decomposition in (N2); and
+$N(a,x)\le1/(1-\delta)$ when $a\le1$, by the second form of $N$. So
+$N(a,x)\le\min\{1/(1-\delta),\,a/(1-\delta)+\delta x/(1-\delta)^2\}$ for $a\le1$.
+\end{itemize}
+Also $2\rho_J(t)=N\bigl(\min\{2L_rt,1\},\,\min\{2L_Pt,2\}/2\bigr)$: $\rho_J(t)$ is half of $B$
+evaluated with both Lipschitz constants doubled, and $\rho_J=\rho_r+(1-2u)\rho_P$.
+
+\section{The limit of what past rules reveal}\label{sec:limit}
+
+This section treats data model D0: the environments under the deployed policies are known exactly.
+Part (a) of the theorem says how far the value of one policy can differ between two environments that
+are close; it is a known result. Part (b) builds two environment maps that agree at every deployed
+policy and differ at the new one. Part (c) concludes that the worst-case error of the best possible
+evaluation is exactly $\rho_J(d)$.
+
+\begin{stmt}{Theorem 3 (identification, data model D0)}
+\begin{itemize}\itemsep2pt
+\item[(a)] (Lobel and Parr 2024, eq.~(10).) Let $M=(r,P)$ and $M'=(r',P')$ be two environments on
+the same $\St$, $\Ac$, with rewards in $[0,1]$, $|r(s,b)-r'(s,b)|\le a$ and
+$\nrm{P(\cdot\mid s,b)-P'(\cdot\mid s,b)}_1\le2x$ for all $(s,b)$, where $0\le a\le1$ and
+$0\le x\le1$. Then for every stationary policy $\pi$ and every state $s$,
+\[
+|V_s(\pi;M)-V_s(\pi;M')|\le N(a,x),
+\]
+and the bound is attained. Consequently, for every map in $\cE(L_r,L_P)$ and every $j$,
+\[
+|V(\lams)-U(\lams,\lam_j)|\le B(d_j)\le\Gam(d_j).
+\]
+The last bound, $\Gam$, is the classical simulation lemma (first order in the distance).
+\item[(b)] Let $\St$ have at least two states. For every $\delta$, $L_r$, $L_P$, every policy space,
+every set of deployed policies and every $\lams$ at distance $d>0$ from the nearest of them, there
+are two maps in $\cE(L_r,L_P)$ that coincide at every deployed $\lam_j$, so that every data set, of
+any size and coverage, has the same law under both (the reward distributions, not only their means,
+are taken equal at the deployed points, for instance Bernoulli rewards with the stated means), and
+whose values at $\lams$ differ by $2\rho_J(d)$ from every state, hence for every initial
+distribution. Here $\rho_J=\rho_r+(1-2u)\rho_P\ge\max\{\rho_r,\rho_P\}$. In the two environments
+rewards and transitions do not depend on the action; so the statement holds for every policy
+$\pi_{\lams}$.
+\item[(c)] Let $\Rid=\inf_{\mathrm{est}}\sup|\mathrm{est}-V(\lams)|$, the supremum over the class and
+the infimum over all functions of the deployed environments $(M_{\lam_1},\dots,M_{\lam_k})$. If $\St$
+has at least two states,
+\[
+\Rid=\rho_J(d).
+\]
+If $\St$ has one state, $\Rid=\rho_r(d)$. The plug-in estimate $U(\lams,\lam_{j^*})$, $j^*$ a nearest
+deployment, has worst-case error exactly $B(d)$ (two or more states), and
+\[
+\rho_J(d)\ \le\ \min\{c,B(d)\}\ \le\ B(d)\ \le\ 2\rho_J(d).
+\]
+The factor 2 is reached (for instance $L_r=0$, $L_Pd\ge2$, $\delta\le1/2$). In a fixed environment
+($L_r=L_P=0$) all these quantities are zero.
+\end{itemize}
+\end{stmt}
+
+\begin{pf}{(a)}
+Fix $\pi$. Let $r_\pi(s)=\sum_b\pi(b\mid s)r(s,b)$ and
+$P_\pi(s,\cdot)=\sum_b\pi(b\mid s)P(\cdot\mid s,b)$, and likewise $r'_\pi$, $P'_\pi$. Averaging over
+actions keeps the distances: $|r_\pi(s)-r'_\pi(s)|\le a$ and
+$\nrm{P_\pi(s,\cdot)-P'_\pi(s,\cdot)}_1\le2x$. The value vectors solve $V=r_\pi+\delta P_\pi V$ and
+$V'=r'_\pi+\delta P'_\pi V'$, and have entries in $[0,1/(1-\delta)]$.
+
+Let $\Delta=\max_s(V(s)-V'(s))$, attained at $s_0$. Write $p=P_\pi(s_0,\cdot)$,
+$p'=P'_\pi(s_0,\cdot)$, $m=\min(p,p')$ (entry by entry) and $\kappa=\nrm{p-p'}_1/2\le x$. Then $m$
+has total mass $1-\kappa$, and $p-m\ge0$ and $p'-m\ge0$ have total mass $\kappa$ each. So
+\[
+pV-p'V'=m(V-V')+(p-m)V-(p'-m)V'\le(1-\kappa)\Delta+\frac{\kappa}{1-\delta},
+\]
+using $V-V'\le\Delta$, $V\le1/(1-\delta)$ and $V'\ge0$. The right side does not decrease when
+$\kappa$ is raised to $x$, because $\Delta\le1/(1-\delta)$. Hence
+\[
+\Delta=r_\pi(s_0)-r'_\pi(s_0)+\delta(pV-p'V')\le a+\delta(1-x)\Delta+\frac{\delta x}{1-\delta},
+\]
+that is $\Delta(1-\delta+\delta x)\le a+\delta x/(1-\delta)$, which is $\Delta\le N(a,x)$.
+Exchanging the roles of $M$ and $M'$ gives the same bound for $\max_s(V'(s)-V(s))$. The two forms of
+$N$ agree by algebra.
+
+Attained: two states; in $M$ state $G$ has reward 1 and stays in $G$; in $M'$ state $G$ has reward
+$1-a$ and moves with probability $x$ to an absorbing state of reward 0. From $G$ the values are
+$1/(1-\delta)$ and $(1-a)/(1-\delta(1-x))$; their difference is $N(a,x)$.
+
+For the class: $M_{\lams}$ and $M_{\lam_j}$ are within $a=\min\{L_rd_j,1\}$ in rewards (rewards lie
+in $[0,1]$) and within $2x=\min\{L_Pd_j,2\}$ in $\ell_1$ (two probability vectors are never farther
+apart than 2). This gives $B(d_j)$. $B(d_j)\le\Gam(d_j)$ is (N3) with $a\le L_rd_j$,
+$x\le L_Pd_j/2$.
+\end{pf}
+
+\paragraph{Credit for (a).} The inequality with the bound $N$ is eq.~(10) of Lobel and Parr (2024),
+for rewards in $[0,1]$, stated there as tight; the bound $\Gam$ is the classical simulation lemma,
+which they attribute to Howard (1960) and Jiang (2018) and which is usually cited as Kearns and Singh
+(2002). The proof above was written from their statement, without their proof, and is to be read as
+a verification, not as a new proof. A form of the first-order bound for environments that depend on
+the policy, with constants $L_r$, $L_P$, is Lemma~2 of Basu et al.\ (2026).
+
+\begin{pf}{(b)}
+Two states first: $A$ and $G$. An environment of the following kind is given by four numbers: rewards
+$r_A$, $r_G$ (whatever the action), probability $q$ of moving from $A$ to $G$ and probability $p$ of
+moving from $G$ to $A$ (whatever the action; otherwise the process stays). Its values solve
+$V_A=r_A+\delta(qV_G+(1-q)V_A)$ and $V_G=r_G+\delta(pV_A+(1-p)V_G)$, so
+\[
+V_A=\frac{r_A(1-\delta+\delta p)+\delta q\,r_G}{(1-\delta)(1-\delta+\delta(p+q))},\qquad
+V_G=\frac{r_G(1-\delta+\delta q)+\delta p\,r_A}{(1-\delta)(1-\delta+\delta(p+q))}.
+\]
+Let $t(\lam)=\min_j\rho(\lam,\lam_j)$ (1-Lipschitz, zero exactly on the deployed set,
+$t(\lams)=d$), $u=\min\{L_rd,1/2\}$, $e=\min\{L_Pd,1\}$, $q_0=e/2$, and define the two maps (upper
+signs: map ``$+$'')
+\begin{align*}
+r_A(\lam)&=u\pm\min\{u,L_rt(\lam)\}, & r_G(\lam)&=(1-u)\pm\min\{u,L_rt(\lam)\},\\
+q(\lam)&=q_0\pm\min\{q_0,(L_P/2)t(\lam)\}, & p(\lam)&=e-q(\lam)=q_0\mp\min\{q_0,(L_P/2)t(\lam)\}.
+\end{align*}
+All eight functions take values in $[0,1]$ ($2u\le1$, $2q_0=e\le1$). The rewards are
+$L_r$-Lipschitz. The row from $A$ is $(1-q,q)$ and the row from $G$ is $(p,1-p)$; two such rows
+differ by $2|q-q'|$, respectively $2|p-p'|$, in $\ell_1$, and $q$, $p$ are $(L_P/2)$-Lipschitz; so
+the kernels are $L_P$-Lipschitz in $\ell_1$. So both maps are in $\cE(L_r,L_P)$. At every deployed
+point $t=0$ and both maps equal $(r_A,r_G,q,p)=(u,1-u,q_0,q_0)$. At $\lams$, $L_rd\ge u$ and
+$(L_P/2)d\ge q_0$, so the map ``$+$'' is $(2u,1,e,0)$ and the map ``$-$'' is $(0,1-2u,0,e)$. By the
+value formulas,
+\begin{align*}
+\text{map ``$+$'':}\quad &V_G=\frac{1}{1-\delta}, &
+V_A&=\frac{2u(1-\delta)+\delta e}{(1-\delta)(1-\delta+\delta e)},\\
+\text{map ``$-$'':}\quad &V_A=0, & V_G&=\frac{1-2u}{1-\delta+\delta e}.
+\end{align*}
+The difference from $A$ is $(2u(1-\delta)+\delta e)/((1-\delta)(1-\delta+\delta e))=2\rho_J(d)$. The
+difference from $G$ is $1/(1-\delta)-(1-2u)/(1-\delta+\delta e)$, which is the same number. Hence the
+difference is $2\rho_J(d)$ for every initial distribution.
+
+More than two states: split $\St$ into two non-empty groups and fix one state in each. Every state
+of the first group has reward $r_A$ and jumps to the fixed state of the second group with probability
+$q$, otherwise stays; every state of the second group has reward $r_G$ and jumps to the fixed state
+of the first group with probability $p$, otherwise stays. The vector equal to $V_A$ on the first
+group and $V_G$ on the second solves the value equations, so the values and the Lipschitz constants
+are as before.
+
+$\rho_J=\rho_r+(1-2u)\rho_P$:
+$\rho_J-u/(1-\delta)=(\delta e/2)(1-2u)/((1-\delta)(1-\delta+\delta e))$. Since
+$\rho_P\le\delta/(2(1-\delta))<c$, also $\rho_J\ge\rho_P$
+($\rho_J-\rho_P=u/(1-\delta+\delta e)\ge0$) and $\rho_J\le c$, with equality exactly when $u=1/2$.
+\end{pf}
+
+\paragraph{Credit for (b).} At $\lams$ the pair is the tightness example of Lobel and Parr (2024,
+Section~3.4), with $G$ in the role of their state $s_1$ and $A$ in the role of their $s_2$: map
+``$+$'' seen from $G$ is their $M$; map ``$-$'' seen from $G$ is their $\hat M$ with
+$\epsilon_R=2u$ and $\epsilon_T=2e$ (an $\ell_1$ distance). There is one change: in map ``$+$'',
+state $A$ is given the reward $2u$ and the leak $e$ to $G$ instead of being absorbing with reward 0.
+This makes the difference the same from both states. The functions of $\lam$ are capped distance
+functions, the extremal Lipschitz extensions of McShane (1934) and Whitney (1934) (see Khan, Saveski
+and Ugander 2024, eq.~(50), for the same envelope written out), and the least favourable functions
+of Armstrong and Kolesár (2018, eq.~(3)).
+
+\begin{pf}{(c)}
+Lower bound, two or more states: by (b) there are two maps with the same deployed environments and
+values $2\rho_J(d)$ apart; no number is within less than $\rho_J(d)$ of both.
+
+Upper bound. Let $C$ be the set of environments $M=(r,P)$ (rewards in $[0,1]$, proper kernels) with
+$|r-r_{\lam_j}|\le L_rd_j$ and
+$\nrm{P(\cdot\mid s,b)-P_{\lam_j}(\cdot\mid s,b)}_1\le L_Pd_j$ for all $j$, $s$, $b$. $C$ is computed
+from the data, it is compact, and it contains $M_{\lams}$. Let $I=\{V(\pi_{\lams};M):M\in C\}$ and
+take as estimate the midpoint of $\inf I$ and $\sup I$. Any two members of $C$ are within $L_rd$ and
+$L_Pd$ of the nearest deployed environment, hence within $\min\{2L_rd,1\}$ and $\min\{2L_Pd,2\}$ of
+each other. By (a) their values differ by at most
+$N(\min\{2L_rd,1\},\min\{2L_Pd,2\}/2)=2\rho_J(d)$. So $I$ has length at most $2\rho_J(d)$, and the
+midpoint is within $\rho_J(d)$ of $V(\lams)$.
+
+One state: the kernel is trivial. Upper side: the argument above with $x=0$ gives a range of length
+at most $N(\min\{2L_rd,1\},0)=2\rho_r(d)$. Lower side: Theorem~1 (Section~\ref{sec:one}) with
+rewards that do not depend on the action and $m_j=1/2$ (half-width $\min\{1/2,L_rd\}$).
+
+Plug-in: its error is at most $B(d)$ by (a). It is attained: with $j^*$ a nearest deployment,
+$a=\min\{L_rd,1\}$, $x=\min\{L_Pd/2,1\}$ and $t_n(\lam)=\rho(\lam,\lam_{j^*})$, the map
+\begin{align*}
+r_A&=a-\min\{a,L_rt_n\}, & r_G&=1-\min\{a,L_rt_n\},\\
+q&=x-\min\{x,(L_P/2)t_n\}, & p&=\min\{x,(L_P/2)t_n\}
+\end{align*}
+is in the class; at $\lam_{j^*}$ it is $(a,1,x,0)$ and at $\lams$ it is $(0,1-a,0,x)$; by the value
+formulas the two values differ by $N(a,x)=B(d)$ from either state.
+
+The chain: $\rho_J(d)=\Rid$ is at most the worst-case error of the plug-in and at most that of the
+constant $c$; $B(d)=N(a,x)\le N(\min\{2L_rd,1\},\min\{L_Pd,1\})=2\rho_J(d)$ by (N1), since
+$a\le\min\{2L_rd,1\}$ and $x\le\min\{L_Pd,1\}$. Factor 2: for $L_r=0$, $L_Pd\ge2$,
+$B=\delta/(1-\delta)$ and $\rho_J=\delta/(2(1-\delta))$; $B\le c$ when $\delta\le1/2$.
+\end{pf}
+
+\paragraph{Credit for (c).} The value $\rho_J(d)$ is half of the bound of Lobel and Parr (2024,
+eq.~(10)) at twice the distance. That no estimate does better follows from (b). That the midpoint
+attains it is the central algorithm of optimal recovery (Traub, Wasilkowski and Woźniakowski 1983,
+as stated in Donoho 1994, Section~10, eqs.~(37)--(39)).
+
+\paragraph{Remarks.} (i) For given data the best estimate is the midpoint of the identified set, and
+its error is the half-length of that set, at most $\rho_J(d)$; equality holds for the data of (b).
+The principle (best worst-case error equals the radius of the set compatible with the information)
+is the central algorithm of optimal recovery just cited. (ii) In the range $L_rd\le1/2$, $L_Pd\le1$
+the plug-in loses the factor $B/\rho_J=(1-\delta+\delta e)/(1-\delta+\delta e/2)$, which is close to
+1 when $\delta e/(1-\delta)$ is small. (iii) Intersecting the intervals
+$U(\lams,\lam_j)\pm B(d_j)$ over $j$, cut to the value range $[0,1/(1-\delta)]$, is valid; with one
+state and rewards that do not depend on the action (Section~\ref{sec:one}) it is the sharp interval
+of Theorem~1.
+
+\paragraph{Reading.} $U(\lams,\lam_j)$ is the correct off-policy answer and the wrong performative
+answer. No amount of data from the deployed policies brings the error below $\rho_J(d)$. Through
+transitions the error grows like the square of the effective horizon as long as
+$L_Pd\le1-\delta$: there $\rho_P\ge\delta L_Pd/(2(1+\delta)(1-\delta)^2)$. For larger steps $\rho_P$
+levels off at $\delta/(2(1-\delta))$: with fixed rewards the reward of the first period is known,
+whatever the kernel does.
+
+\section{How far one step can go}\label{sec:step}
+
+The idea that the effects of a policy can be projected reliably only for actions close to those
+already observed, and that beyond them the answer rests on a priori restrictions rather than data,
+is Sims's (1982, pp.~118--122); he treats the rational-expectations critique as a special case of
+this caution about extrapolation, and his example of policy as a mixture of two views
+(pp.~119--120) is the setting of Section~\ref{sec:setting} with $\lam=s_t$, his mixing weight.
+Proposition~5 gives a quantitative version for environments that react to the policy in a Lipschitz
+way.
+
+Setting of this section: the environments under the deployed rules are known exactly (data model D0), two or more states, the memoryless assumption of
+Section~\ref{sec:setting} (the environment depends only on the policy currently deployed, so what
+was learned at earlier deployments stays valid). For a finite set $S$ of deployed policies and a
+policy $\lam$ outside $S$, write $\Rid(\lam;S)$ for the quantity of Theorem~3\,(c) and
+$\rho(\lam,S)$ for the distance from $\lam$ to the nearest point of $S$.
+
+\paragraph{Definition.} Let $\eps>0$. The step from $S$ to $\lam$ is \emph{$\eps$-certifiable} if
+$\Rid(\lam;S)\le\eps$: there is an estimate of the value of $\lam$, computed from the deployed
+environments before $\lam$ is deployed, whose error is at most $\eps$ for every map in the class.
+Let
+\[
+s^*(\eps)=\sup\{s\ge0:\rho_J(s)\le\eps\},\qquad
+\splug(\eps)=\sup\{s\ge0:\min\{c,B(s)\}\le\eps\},
+\]
+and write $\tau=2\eps(1-\delta)=\eps/c$, the tolerated error as a share of half the value range (an error of half the range, $c$, is what a constant guess achieves).
+
+In words, before the formulas: part (a) of the proposition says that a step can be certified exactly
+when it is no longer than $s^*$; (b) gives $s^*$; (c) does the same for the simple certificate that
+evaluates the new rule in the nearest environment already observed; (d) counts the steps of a
+reform; (e) says that waiting for favourable data does not help in the worst case.
+
+\begin{stmt}{Proposition 5 (corollary of Theorem 3)}
+\begin{itemize}\itemsep2pt
+\item[(a)] The step from $S$ to $\lam$ is $\eps$-certifiable if and only if
+$\rho(\lam,S)\le s^*(\eps)$.
+\item[(b)] Closed form. If $\eps\ge c$, or if $L_r=0$ and ($L_P=0$ or $\tau\ge\delta$), then
+$s^*=\infty$. Otherwise
+\[
+s^*(\eps)=
+\begin{cases}
+\dfrac{\tau(1-\delta)}{2(1-\delta)L_r+\delta(1-\tau)L_P} & \text{if } L_P(\tau-\delta)\le2(1-\delta)L_r,\\[2.5ex]
+\dfrac{\tau-\delta}{2(1-\delta)L_r} & \text{otherwise.}
+\end{cases}
+\]
+In particular: reward channel alone ($L_P=0$), $s^*=\eps(1-\delta)/L_r$; transition channel alone
+($L_r=0$, $\tau<\delta$), $s^*=2\eps(1-\delta)^2/(\delta L_P(1-2\eps(1-\delta)))$; and for small
+$\tau$, $s^*$ is about $\eps(1-\delta)^2/((1-\delta)L_r+\delta L_P/2)$.
+\item[(c)] Plug-in. The estimate $U(\lam,\text{nearest deployed})$, or the constant $c$, certifies
+the step if and only if $\rho(\lam,S)\le\splug(\eps)$. If $\eps\ge c$, or if $L_r=0$ and ($L_P=0$ or
+$\tau\ge2\delta$), then $\splug=\infty$. Otherwise
+\[
+\splug(\eps)=
+\begin{cases}
+\dfrac{\tau(1-\delta)}{2(1-\delta)L_r+\delta(1-\tau/2)L_P} & \text{if } L_P(\tau-2\delta)\le4(1-\delta)L_r,\\[2.5ex]
+\dfrac{\tau-2\delta}{2(1-\delta)L_r} & \text{otherwise.}
+\end{cases}
+\]
+Always $s^*(\eps/2)\le\splug(\eps)\le s^*(\eps)$. When both are given by their first formulas,
+$1\le s^*/\splug\le(1-\tau/2)/(1-\tau)$.
+\item[(d)] Number of steps. Let $\lam_0$ be deployed and let the target $\lam_T$ be at distance $D$
+from it. A plan is a sequence $\lam_1,\dots,\lam_N=\lam_T$, deployed in this order, such that each
+step from $\{\lam_0,\dots,\lam_{i-1}\}$ to $\lam_i$ is $\eps$-certifiable. Every plan has
+$N\ge\lceil D/s^*(\eps)\rceil$. If $\Lam$ contains points $x_0=\lam_0,x_1,\dots,x_N=\lam_T$ with
+$\rho(x_{i-1},x_i)\le s^*(\eps)$ (on a line or along a geodesic this holds with
+$N=\lceil D/s^*(\eps)\rceil$ when $s^*(\eps)$ is finite, and with $N=1$ when $s^*(\eps)=\infty$),
+they form a plan. With the plug-in certificate the same holds with $\splug$ in place of $s^*$: when
+$\splug(\eps)$ is finite, a plan that uses only plug-in certificates needs at least
+$\lceil D/\splug(\eps)\rceil$ deployments, and on a line this number is enough.
+\item[(e)] The data cannot rescue a longer step. Say that a step from $S$ to $\lam$ is
+\emph{certified by the data} if the set of values of $\lam$ over all maps in the class that agree
+with the observed deployed environments has half-length at most $\eps$. Let $s^*(\eps)$ be finite
+and fix $d_0>s^*(\eps)$. There is one map $E_0$ in the class (it depends on $d_0$), constant in the
+policy, such that under $E_0$, for every finite $S$ and every $\lam$ with $\rho(\lam,S)\ge d_0$, the
+step from $S$ to $\lam$ is not certified by the data. Consequently a plan that takes only steps
+certified by the data, and may choose each step after seeing the environments deployed so far, still
+needs at least $\lceil D/s^*(\eps)\rceil$ steps in the worst case over the class.
+\end{itemize}
+\end{stmt}
+
+\begin{pf}{Proposition 5}
+(a) By Theorem~3\,(c), $\Rid(\lam;S)=\rho_J(\rho(\lam,S))$. $\rho_J$ is continuous and nondecreasing
+with $\rho_J(0)=0$, so $\{s:\rho_J(s)\le\eps\}$ is $[0,s^*]$ or $[0,\infty)$.
+
+(b) $\rho_J\le c$ always, so $s^*=\infty$ for $\eps\ge c$. Let $\eps<c$, so $\tau<1$. If $L_r=0$,
+$\rho_J=\rho_P\le\delta/(2(1-\delta))$, which is at most $\eps$ exactly when $\tau\ge\delta$; and
+$\rho_J=0$ when $L_r=L_P=0$. In the other cases $\rho_J$ is strictly increasing until it reaches
+$\eps$: for $L_r>0$ it is strictly increasing on $L_rs<1/2$ and equals $c>\eps$ beyond; for
+$L_r=0<L_P$ it is strictly increasing on $L_Ps<1$, with limit $\delta/(2(1-\delta))>\eps$. So $s^*$
+is the unique solution of $\rho_J(s)=\eps$. On the range $L_rs\le1/2$, $L_Ps\le1$ the equation is
+\[
+s\bigl((1-\delta)L_r+\delta L_P/2\bigr)=\eps(1-\delta)(1-\delta+\delta L_Ps),
+\]
+with solution the first formula, call it $s_1$. $L_rs_1\le\tau/2<1/2$ always, and $L_Ps_1\le1$ is
+equivalent to $L_P(\tau-\delta)\le2(1-\delta)L_r$. If this fails then $L_r>0$, the solution lies in
+the range $L_Ps\ge1$, $L_rs\le1/2$, where $\rho_J(s)=L_rs+\delta/(2(1-\delta))$; this gives the
+second formula $s_2$, with $L_Ps_2\ge1$ and $L_rs_2=(\tau-\delta)/(2(1-\delta))\le1/2$. The special
+cases follow by substitution.
+
+(c) By Theorem~3\,(c) the plug-in has worst-case error exactly $B(\rho(\lam,S))$, and the constant
+has $c$; $B$ is continuous and nondecreasing. For $\eps<c$ the computation is the same with $B$ in
+place of $\rho_J$: on $L_rs\le1$, $L_Ps\le2$ the equation $B(s)=\eps$ reads
+\[
+s\bigl((1-\delta)L_r+\delta L_P/2\bigr)=\eps(1-\delta)(1-\delta+\delta L_Ps/2),
+\]
+with solution the first formula $s_1'$; $L_rs_1'\le\tau/2<1$, and $L_Ps_1'\le2$ is equivalent to
+$L_P(\tau-2\delta)\le4(1-\delta)L_r$; otherwise $B(s)=L_rs+\delta/(1-\delta)$ on $L_Ps\ge2$, which
+gives the second formula. For $L_r=0$, $B\le\delta/(1-\delta)$, at most $\eps$ exactly when
+$\tau\ge2\delta$. The sandwich follows from $\rho_J\le B\le2\rho_J$. The ratio of the two first
+formulas is
+$(2(1-\delta)L_r+\delta(1-\tau/2)L_P)/(2(1-\delta)L_r+\delta(1-\tau)L_P)$.
+
+(d) By (a) each $\lam_i$ has an earlier point $\lam_{b(i)}$, $b(i)<i$, with
+$\rho(\lam_i,\lam_{b(i)})\le s^*$. Following $b$ from $N$ down to $0$ gives a chain from $\lam_T$ to
+$\lam_0$ with at most $N$ links of length at most $s^*$; by the triangle inequality $D\le Ns^*$.
+Conversely the points $x_i$ form a plan by (a). The same chain argument with (c) in place of (a)
+gives $D\le N\splug$ for a plan that uses only plug-in certificates.
+
+(e) Let $u_0=\min\{L_rd_0,1/2\}$, $e_0=\min\{L_Pd_0,1\}$, $q_0=e_0/2$, and let $E_0$ be the constant
+map with the two-state (or two-group) environment $(r_A,r_G,q,p)=(u_0,1-u_0,q_0,q_0)$ of the proof
+of Theorem~3\,(b). Given $S$, let $t(\lam)=\rho(\lam,S)$ and take the two maps
+\begin{align*}
+r_A&=u_0\pm\min\{u_0,L_rt\}, & r_G&=(1-u_0)\pm\min\{u_0,L_rt\},\\
+q&=q_0\pm\min\{q_0,(L_P/2)t\}, & p&=q_0\mp\min\{q_0,(L_P/2)t\}.
+\end{align*}
+As in Theorem~3\,(b) both are in the class and both equal $E_0$ on $S$. At a point with $t\ge d_0$
+they are $(2u_0,1,e_0,0)$ and $(0,1-2u_0,0,e_0)$, whose values differ by $2\rho_J(d_0)>2\eps$ from
+every state ($\rho_J(d_0)>\eps$ because $d_0>s^*$). So the set of values compatible with the data
+has half-length above $\eps$. For the count: under $E_0$ every step certified by the data is shorter
+than $d_0$, so by the chain argument of (d), $D<Nd_0$, that is $N\ge\lfloor D/d_0\rfloor+1$. For
+every $d_0$ in $(s^*,D/(\lceil D/s^*\rceil-1)]$ (every $d_0>s^*$ when $D\le s^*$) this number is
+$\lceil D/s^*\rceil$.
+\end{pf}
+
+(At a point with $t=t_1<d_0$ the two maps of (e) give the half-gap
+\[
+\frac{1}{1-\delta}\Bigl(\min\{u_0,L_rt_1\}+\delta\min\{q_0,L_Pt_1/2\}\,\frac{1-2u_0}{1-\delta+\delta e_0}\Bigr),
+\]
+which is at most $\rho_J(t_1)$; this formula is checked by the program and is not needed for the
+proof.)
+
+\paragraph{Reading.} In an economy that reacts to the rule in force, with a bound on how fast it can
+react, the value of a new rule can be vouched for in advance only if the rule is close to one that
+has been tried. The largest such step is known exactly. In the transition channel it shrinks like
+$(1-\delta)^2$ for a fixed error in value units, and like $(1-\delta)$ for a fixed share of the value range (fixed $\tau$). More data from the rules already tried do not lengthen it. In metric-free terms:
+with $L_r=0$ and $\tau<\delta$, a step is certifiable exactly when the kernel rows can move by at
+most $L_Ps^*=\tau(1-\delta)/(\delta(1-\tau))$ in $\ell_1$.
+
+\paragraph{What it is not.}
+\begin{itemize}\itemsep1pt
+\item It certifies values before deployment. It is not an optimal reform path: no objective is
+optimised, and nothing is said about welfare along the path beyond ``the value of each step was
+known within $\eps$ before it was taken''. A policymaker who accepts risk can take longer steps.
+\item It needs $L_r$ and $L_P$. They are not observed. Deployed environments give lower bounds for
+them (observed differences divided by distances), never upper bounds.
+\item It is a worst case over the class. For particular data the set of compatible values can be shorter; part (e) shows environments for which it is still too long.
+\item It rests on the memoryless assumption. If the environment depends on the path of past
+deployments, earlier deployments need not stay informative, and the count in (d) does not apply.
+Sims (1982, p.~122) notes that a sequence of individually ordinary actions can be unprecedented if
+its time pattern is unusual; the count of Proposition~5\,(d) does not cover such path dependence.
+\item It is stated for exact knowledge of the deployed environments (D0). With samples, the
+statistical term of Theorem~4 is added and the certifiable step is shorter.
+\end{itemize}
+
+\paragraph{Example 1 (annual discounting).} $\delta=0.95$ (value range 20), $L_r=0$, $L_P=1/2$,
+$\eps=1/2$ ($2.5$ percent of the value range, that is $5$ percent of half of it; $\tau=1/20$), reform of length $D=1$. Then
+$s^*=2/361=0.005540$, so exactly $\lceil361/2\rceil=181$ deployments are needed and, on a line,
+enough. With the plug-in certificate $\splug=4/741=0.005398$: on a line exactly $186$ deployments
+are needed and enough with that certificate. Per step the kernel rows may move by at most
+$L_Ps^*=1/361$ in $\ell_1$.
+
+\paragraph{Example 2 (quarterly discounting).} $\delta=0.99$ (value range 100), $L_r=1/10$,
+$L_P=1/2$, $\eps=5/2$ ($2.5$ percent of the value range, that is $5$ percent of half of it; $\tau=1/20$), $D=1$. Then
+$s^*=2/1889=0.001059$: $945$ deployments. Plug-in: $\splug=4/3877=0.001032$: on a line exactly $970$
+deployments with that certificate. Without the reward channel ($L_r=0$): $s^*=2/1881$, $941$
+deployments. The first-order formula gives $0.001006$. With the same tolerated share of the value
+range, the step is about five times shorter than in Example~1 ($1889/361$, about $5.2$): it scales with $1-\delta$, which is five times smaller.
+
+\section{Relation to the gradualism literature}\label{sec:grad}
+
+Brainard (1967) studies one target and one instrument, $y=aP+u$, with a quadratic loss and an
+uncertain response coefficient $a$ (his eqs.~1--2; the letters are his). When $a$ is estimated, the
+variance of the outcome grows with the squared distance between the policy and its average over the
+sample used for the estimate (eq.~$3'$). His optimal policy closes only the fraction $1/(1+V^2)$ of
+the expected gap, $V$ being the coefficient of variation of $a$, and closes it fully only under
+certainty (eq.~$5'$).
+
+Sims (1982) argues that a valid reduced form projects precisely the effects of policy actions close
+to those observed historically, and that the projections rest increasingly on a priori restrictions
+rather than on data as actions move away from that experience; he regards the rational-expectations
+critique as a special case of this caution (pp.~118--122), and his example of policy as a mixture of
+two views, identified from data only over the range of mixtures that have occurred (pp.~119--120),
+is the setting of Section~\ref{sec:setting}.
+
+Sack (1998) finds that the Federal Reserve's estimates are most precise at the rule it has followed,
+so that parameter uncertainty limits deviations from that rule and accounts for much of the observed
+gradualism (his Section~1), and notes that such limited deviations reduce the significance of the
+Lucas critique for his exercise (his Section~2). Leeper and Zha (2003) call an intervention modest when its direct effects stay within about two standard deviations of their usual variation over a forecast horizon (their Section~3.3.1); the criterion is statistical, and they give no bound on the size of a step. Rudebusch (2005) shows by simulation that historical shifts of
+estimated monetary policy rules were too small, given plausible sensitivities, to make
+autoregressive reduced forms detectably unstable, and warns that such forms need not serve for rules
+outside historical experience (pp.~250, 270).
+
+In Brainard and Sack the limit comes from sampling uncertainty that shrinks as data accumulate; the criterion of Leeper and Zha is statistical, a band of usual variation; Sims's limit is one of identification, but he gives no bound. Here two environment maps
+agree at every rule already tried and differ at the new one (Theorem~3\,(b)), so no amount of data from the rules already tried lengthens the largest certifiable step $s^*(\eps)$ of Proposition~5. Its size is set by the sensitivity bounds and the discount factor, in closed form:
+about $\eps(1-\delta)^2/((1-\delta)L_r+\delta L_P/2)$ for small $\eps$. On a line a reform of length $D$ needs exactly $\lceil D/s^*\rceil$ deployments (the target included; $s^*$ finite), and plans that adapt to the data need as many in the worst case over the class (Proposition~5\,(e)). This holds provided that the environment depends only on the rule in force, which excludes the time-pattern effects stressed by Sims (p.~122). The certification of untried points by a Lipschitz
+bound from tried ones also appears in safe exploration (Turchetta, Berkenkamp and Krause 2016,
+eq.~(1)), without a minimum number of steps.
+
+\section{One state and finite samples}\label{sec:one}
+
+The results of this section are known or are instances of known theory. They are stated for
+completeness, because Theorem~3 and Proposition~5 use them at two places (the one-state case of
+Theorem~3\,(c) and the sampling term in ``What it is not''). The proofs are in the Appendix.
+
+\paragraph{One state.} One state; the reward has mean $m(\lam)$ whatever the action (a common mean);
+$m$ is $L$-Lipschitz on $(\Lam,\rho)$ with values in $[0,1]$; the value is $m(\lams)/(1-\delta)$. In
+words: what the deployed policies say about the new one is an interval around each observed mean,
+widened by the distance, and nothing more.
+
+\begin{stmt}{Theorem 1 (sharp interval, data model D0; known)}
+Given $m_j=m(\lam_j)$ for a map $m$ of the class, the set of values $m(\lams)$ over all
+$L$-Lipschitz maps into $[0,1]$ through the data is the interval
+\[
+\Bigl[\,\max\bigl(0,\max_j(m_j-Ld_j)\bigr),\ \min\bigl(1,\min_j(m_j+Ld_j)\bigr)\Bigr].
+\]
+With $m_j=1/2$ for all $j$ its half-width is $\min\{1/2,Ld\}$, the largest half-width over all data.
+Values are obtained by dividing by $1-\delta$.
+\end{stmt}
+
+The data must come from the class. For data that no map of the class can produce, the formula can
+still return a non-empty interval (example: $L=1$, $m=0$ at $\lam=0$, $m=1$ at $\lam=0.1$, target
+$1$: the formula gives $[0.1,1]$). Credit: the interval is eq.~(2) of Jagadeesan, Zrnic and
+Mendler-Dünner (2022, Section~3.1), without the cut at $[0,1]$; the sharp form is Theorem~2 of Khan, Saveski and Ugander (2024), and with the cut (bounded outcomes) their Theorem~5, with sharpness by the explicit extension of their eq.~(50); see also Ben-Michael, Greiner, Imai and Jiang (2021, Appendix~C.2). Sharpness is the
+Lipschitz extension of McShane (1934) and Whitney (1934); the use of bounded responses goes back to
+Manski (1990).
+
+With samples, each deployment is weighted by how much it can still say after the distance is paid
+for; a deployment too far away gets weight zero, however large its sample.
+
+\begin{stmt}{Theorem 2 (finite samples, data model D1; an instance of known theory)}
+Let $G(D)=\sum_jn_j(D-Ld_j)_+^2$ and, for $c'>0$, let $D_{c'}$ be the unique solution of
+$G(D)=c'$. Let $R$ be the minimax risk $\inf_{\mathrm{est}}\sup_mE|\mathrm{est}-m(\lams)|$ over
+$L$-Lipschitz $m$ into $[0,1]$. Then
+\[
+\tfrac12\min\{D_{1/32},\tfrac14\}\ \le\ R\ \le\ \min\{D_{1/4},\tfrac12\}\ \le\
+4\sqrt2\cdot\tfrac12\min\{D_{1/32},\tfrac14\}.
+\]
+The upper bound holds for the root mean squared error and is attained by the linear estimator
+$\sum_jw_j\hat m_j$ with $w_j$ proportional to $n_j(D_{1/4}-Ld_j)_+$ ($\hat m_j$ the sample means),
+or by the constant $1/2$. Moreover $D_{c'}>Ld$ for every sample size, $D_{c'}\to Ld$ as the sample
+of the nearest deployment grows, and for $L=0$, $D_{c'}=\sqrt{c'/\sum_jn_j}$.
+\end{stmt}
+
+Credit: this is the modulus-of-continuity characterisation of minimax risk for linear functionals
+over convex classes (Donoho 1994, Theorem~2 and Corollaries~1 and~2, for Gaussian noise: affine
+estimators are within $1.25$ (squared error) and $1.23$ (absolute error) of minimax, and the modulus
+brackets the minimax risk; for Lipschitz regression classes, Armstrong and Kolesár 2018, Section~2,
+where the weights proportional to $(b-C|x_i|)_+$, in their notation, and the cut-off already
+appear; the construction goes back to Sacks and Ylvisaker 1978), with constants for Bernoulli
+observations worked out. The constants are weaker than the classical Gaussian ones and are not a
+contribution.
+
+\paragraph{Several states, finite samples.} With generative samples, the plug-in in the estimated
+environment of one deployment pays the distance, as in Theorem~3\,(a), and a statistical term.
+
+\begin{stmt}{Theorem 4 (finite samples, data model D2)}
+Fix one deployment $j$ and let $\hat M_j$ be its empirical environment. With probability at least
+$1-\eta$,
+\begin{align*}
+|V(\pi_{\lams};\hat M_j)-V(\lams)|
+&\le N\bigl(\min\{L_rd_j+\eps_r,1\},\ \min\{(L_Pd_j+\eps_P)/2,1\}\bigr)\\
+&\le B(d_j)+N\bigl(\min\{\eps_r,1\},\ \min\{\eps_P/2,1\}\bigr)\\
+&\le\Gam(d_j)+\frac{1}{1-\delta}\Bigl(\eps_r+\frac{\delta\,\eps_P}{2(1-\delta)}\Bigr),
+\end{align*}
+\[
+\eps_r=\sqrt{\frac{\log(4|\St||\Ac|/\eta)}{2n}},\qquad
+\eps_P=\sqrt{\frac{2\bigl(|\St|\log2+\log(2|\St||\Ac|/\eta)\bigr)}{n}}.
+\]
+For all $k$ deployments at once, replace $\eta$ by $\eta/k$. For every estimator the worst-case
+expected error over the class is at least
+\[
+\max\Bigl\{\rho_J(d),\ \frac{\min\{D_{1/32},1/4\}}{2(1-\delta)}\Bigr\}
+\]
+(two or more states; with one state $\rho_r(d)$ in place of $\rho_J(d)$), where $D_{1/32}$ is
+computed as in Theorem~2 with $L=L_r$ and $n_j=n|\St||\Ac|$, the number of reward observations under
+deployment $j$.
+\end{stmt}
+
+The statistical term of the upper bound is not tight in $|\St|$ or in $1-\delta$; sharper terms are
+known for a fixed environment and would carry over. The theorem is assembled from standard
+inequalities: Hoeffding's inequality, the $\ell_1$ deviation inequality of Weissman et al.\ (2003),
+which is used as cited (the source was not opened), Theorem~3\,(a) and Theorem~2. It is about the
+plug-in in an estimated environment. A finite-sample version of the midpoint estimate of
+Theorem~3\,(c) is not given.
+
+\section{Three notions of evaluation and worked examples}\label{sec:notions}
+
+\paragraph{Ordinary off-policy evaluation} estimates $U(\lams,\lam_j)$. As an estimate of the
+performative value its worst-case error is exactly $B(d)$ (nearest deployment, two or more states),
+at most twice the best possible; it is right when $L_r=L_P=0$.
+
+\paragraph{Robust evaluation} over the set $C$ of environments within $(L_rd_j,L_Pd_j)$ of each
+deployed one gives an interval that contains $V(\lams)$; its midpoint has the best possible
+worst-case error, $\rho_J(d)$ (Theorem~3\,(c)). With one state the interval is sharp (Theorem~1
+applied to each action). With several states it is an outer set of the sharp identified set; the two
+coincide when every member of $C$ extends to a map of the class through the data (true on a line, by
+interpolation between neighbouring points, and with two states). The condition is not automatic:
+with three states, $L_P=1$, deployed rows $e_1$, $e_2$, target row $e_3$ (unit vectors), the three
+points at distance 2 from each other and a fourth point at distance 1 from each, the target row is
+in $C$, but a row at the fourth point would need three entries of at least $1/2$; whether the
+interval of values is then strictly longer was not determined. The set $C$ is a product over
+state-action pairs, so its value range is a robust policy evaluation over a rectangular set (robust
+dynamic programming: Iyengar 2005, not opened; Nilim and El Ghaoui 2005, whose models are
+likelihood, entropy, scenario, ellipsoidal and interval sets; for $\ell_1$ balls the robust Bellman
+operator has a closed regularised form, Kumar, Derman, Geist, Levy and Mannor 2023,
+Proposition~3.1). It is not computed here.
+
+\paragraph{Performative optimisation} (stable or optimal policies; Mandal, Triantafyllou and
+Radanovic 2023; Basu et al.\ 2026) needs repeated deployment. Section~\ref{sec:step} says how far
+each new deployment can be from the old ones if its value is to be known in advance.
+
+\paragraph{Worked example, one state.} $L=1$, deployments at $\lam=0.2$ (1000 observations) and
+$\lam=0.6$ (100 observations), target $\lams=0.5$: the distances are $(0.3,0.1)$. $D_{1/4}$ solves
+$1000(D-0.3)_+^2+100(D-0.1)^2=1/4$, giving $D_{1/4}=0.15$: only the near deployment is used, the far
+one gets weight zero although it has ten times the data; the error bound $0.15$ consists of $0.10$
+from the distance and $0.05$ from sampling. With the first deployment at $\lam=0.38$ instead
+(distance $0.12$), $D_{1/4}=(260+\sqrt{940})/2200$, about $0.132$, and both are used.
+
+\paragraph{Worked example, two states.} $\delta=0.9$ (value range 10), $L_r=0$, $L_P=0.5$, $d=0.1$:
+$e=0.05$. The best possible worst-case error is $\Rid=\rho_J=45/29$, about $1.55$. The plug-in
+(nearest deployed environment) has worst-case error $B=90/49$, about $1.84$. The first-order bound
+$\Gam$ is $9/4=2.25$.
+
+\section{What is known, what is ours, what is not established}\label{sec:known}
+
+Table~\ref{tab:credits} gives the status of each statement. ``Ours'' means: stated and proved here,
+and not found in what was read (listed below); it does not mean that novelty is established.
+
+\begin{table}[!ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.17\textwidth}p{0.55\textwidth}@{}}
+\toprule
+Statement & Status & Sources\\
+\midrule
+\raggedright Theorem 1 (interval, one state) &
+\raggedright Known &
+\raggedright Jagadeesan, Zrnic and Mendler-Dünner (2022), Section~3.1, eq.~(2) (without the cut at $[0,1]$);
+Khan, Saveski and Ugander (2024), Theorems~2 and~5, eq.~(50); Ben-Michael et al.\ (2021),
+Appendix~C.2; McShane (1934), Whitney (1934); Manski (1990)\tabularnewline
+\raggedright Theorem 2 (finite samples, one state) &
+\raggedright Instance of known theory &
+\raggedright Donoho (1994), Theorem~2, Corollaries~1 and~2 (Gaussian noise); Armstrong and Kolesár (2018),
+Section~2, eqs.~(2) to~(7), including the cut-off weights; Sacks and Ylvisaker (1978). Only the
+Bernoulli constants are worked out; not a contribution\tabularnewline
+\raggedright Theorem 3\,(a), bounds $N$, $B$ &
+\raggedright Known &
+\raggedright Lobel and Parr (2024), eq.~(10), stated there as tight. Our proof is a verification\tabularnewline
+\raggedright Theorem 3\,(a), bound $\Gam$ &
+\raggedright Known &
+\raggedright The simulation lemma (Kearns and Singh 2002; attributed by Lobel and Parr to Howard 1960 and Jiang
+2018); performative form: Basu et al.\ (2026), Lemma~2; one-step idea: Jagadeesan et al.\ (2022),
+eq.~(3)\tabularnewline
+\raggedright Theorem 3\,(b), the two environments at $\lams$ &
+\raggedright Known up to one change &
+\raggedright Lobel and Parr (2024), Section~3.4 (their example with $\epsilon_R=2u$, $\epsilon_T=2e$; the reward
+and leak given to the second state are the change)\tabularnewline
+\raggedright Theorem 3\,(b), agreement at every deployed policy inside the class, both channels, every initial
+distribution &
+\raggedright Ours; not found in what was read &
+\raggedright Capped distance functions: McShane and Whitney (written out in Khan et al.\ 2024, eq.~(50)); least
+favourable functions of Armstrong and Kolesár (2018), eq.~(3)\tabularnewline
+\raggedright Theorem 3\,(c), $\Rid=\rho_J(d)$; factor 2 for the plug-in &
+\raggedright Ours; a short corollary; not found in
+what was read &
+\raggedright (a), (b), and the central algorithm of optimal recovery (Traub, Wasilkowski and Woźniakowski 1983,
+as stated in Donoho 1994, Section~10, eqs.~(37)--(39)); Lobel and Parr (2024), eq.~(10), at twice
+the distance\tabularnewline
+\raggedright Theorem 4 &
+\raggedright Known ingredients; short corollary &
+\raggedright Hoeffding (1963); Weissman et al.\ (2003); Theorem~3\,(a); Theorem~2\tabularnewline
+\raggedright Proposition 5 (largest certifiable step, number of deployments) &
+\raggedright Ours as an exact statement; a
+corollary of Theorem 3\,(c); the idea in words is known; not found as stated &
+\raggedright Idea: Sims (1982, pp.~118--122); gradualism from estimation uncertainty: Brainard (1967), Sack
+(1998); modest interventions: Leeper and Zha (2003); empirical counterpart: Rudebusch (2005);
+Lipschitz certification of untried points without a step count: Turchetta, Berkenkamp and Krause
+(2016), eq.~(1)\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{Status and sources of the statements.}\label{tab:credits}
+\end{table}
+
+\paragraph{Not established.} Novelty of the exact statement of Theorem~3\,(c) and of Proposition~5:
+they were not found in the readings described below; that is not a proof of absence. The sharp
+identified set for given data with several states (Section~\ref{sec:notions}). Tightness of the
+statistical term of Theorem~4; a finite-sample minimax result for several states. Anything about
+choosing a policy (regret).
+
+\paragraph{Related work with a different assumption or question.} Chandak et al.\ (2022) identify
+the future performance of an untried policy under a structural assumption instead of Lipschitz
+bounds. Mendler-Dünner, Ding and Wang (2022, Proposition~1) bound the extrapolation error of a
+predictor that ignores performativity, in a one-step linear model. See also Guo, Jordan and Zhou
+(2022); Ishihara and Kitagawa (2021); Mandal, Triantafyllou and Radanovic (2023), Rank et al.\
+(2024) and Mandal and Radanovic (2025), who measure sensitivity in occupancy measures and not in the
+class $\cE(L_r,L_P)$; Bell et al.\ (2021); Perdomo et al.\ (2020); Rudebusch (2005).
+
+\paragraph{What was read.} Read in full: Lobel and Parr (2024), with its appendices; Khan, Saveski
+and Ugander (2024), with its appendices; Bell et al.\ (2021). Read in part: Sims (1982; pp.~107--123
+and 150--151); Brainard (1967; pp.~411--418, 421--422); Sack (1998; abstract, Section~1, the start
+of Sections~2 and~3); Leeper and Zha (2003; Section~3.3.1 and passages); Rudebusch (2005;
+pp.~245--251, 258--261, 269--271); Donoho (1994; pp.~238--251, 253, 255--257); Armstrong and Kolesár
+(2018; introduction, Section~2, the setup of Section~3); Jagadeesan, Zrnic and Mendler-Dünner (2022;
+Sections~1 to~3.1, Proposition~3, Appendix~F); Ben-Michael et al.\ (2021; Sections~1 to~6 and Appendices~A, B, C.1 and~C.2); Basu et
+al.\ (2026; abstract, introduction, Lemma~2); Turchetta, Berkenkamp and Krause (2016; eq.~(1),
+Algorithm~1, Theorem~1); Nilim and El Ghaoui (2005; abstract and outline; the model sections searched); Kumar et
+al.\ (2023; abstract, Sections~3 to~4.1); and, of the related work of the preceding paragraph, the
+main text or parts of it. Not opened. Cited through the works that describe them: Kearns and Singh (2002), Howard (1960) and Jiang (2018) (through Lobel and Parr 2024); McShane (1934) and Whitney (1934) (the envelope as written out in Khan et al.\ 2024); Traub, Wasilkowski and Woźniakowski (1983, 1988) and Micchelli and Rivlin (1977) (through Donoho 1994, Section~10); Sacks and Ylvisaker (1978) (through Donoho 1994, Section~9.1, and Armstrong and Kolesár 2018). Cited as classical results, their statements not checked at the source: Manski (1990); Iyengar (2005); Weissman et al.\ (2003); Hoeffding (1963). Also not opened: the journal version of Sack (1998). The literature on robust Markov decision processes and on optimal
+experimentation was searched only as far as stated here.
+
+\paragraph{Status and checks.} All statements are proved in the text; Theorems~1, 2, 3\,(a) and~4
+are known results or assembled from known results. Every formula of a statement is also checked by
+two programs in the accompanying package, written independently of each other, in exact rational
+arithmetic wherever the statement is rational, on finite metric spaces of several kinds (a line,
+planes with the maximum norm and the sum norm, trees and random shortest-path metrics, stars, the
+Hamming cube, the discrete metric): 275{,}537 checks in the first program and 346{,}273 in the
+second, with no failure. All numbers of the examples are computed as fractions. Not checked by
+program: the Lipschitz property between the points of a continuous policy space (it rests on the
+proofs; the tests use finite metric spaces, where all pairs are checked); the Le Cam inequality
+itself; the inequality of Weissman et al.\ beyond enumerated cases; the remark in
+Section~\ref{sec:notions} on when the robust interval equals the sharp identified set (by argument
+only); the ``if'' part of Proposition~5\,(d) on a general geodesic space (checked on a line only).
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}\itemsep1pt
+\item The bounds $L_r$ and $L_P$ are not observed. The result is a worst case over a Lipschitz class
+with known constants, and the constants are not identified by deployments: deployed environments
+give lower bounds for them, never upper bounds.
+\item The result certifies values before deployment. It is not an optimal reform path: no objective
+is optimised along the path, and a policymaker who accepts risk can take longer steps.
+\item Evaluation only. The minimax regret of choosing a policy is not treated. The value of
+additional deployments is treated only in the sense of Section~\ref{sec:step} (certification), not
+as a regret statement.
+\item The environment is assumed to depend only on the rule in force (memoryless map); there are no
+adaptation dynamics. Sims (1982, p.~122) points to time patterns of policy as a case in which this
+fails; the step count does not cover it.
+\item Theorem~3 and Proposition~5 assume exact knowledge of the deployed environments; with finite
+samples only the lower side is proved, and samples only add error. Theorem~4 covers only the
+plug-in, with generative sampling; trajectory data with partial coverage are not treated.
+\item The lower-bound environments do not depend on the action. The bounds come from extrapolating
+the map from policies to environments and use nothing about the policies themselves.
+\item Constants: Theorem~2 is tight up to $4\sqrt2$ (reached at $L=0$). Theorem~3\,(c) is exact. The
+statistical term of Theorem~4 is not tight in the number of states and the horizon.
+\item The line is needed in two places only: the ``if'' part of Proposition~5\,(d) (intermediate
+points must exist), and the equality of the robust interval with the sharp identified set
+(Section~\ref{sec:notions}).
+\item The Markov decision process is a stylised stand-in for an economy. No model is estimated, the
+examples are illustrations, and there is no real data.
+\item The link to the rest of the series is an analogy: the path $\lam$ is a reform, the Lipschitz
+constants play the role of the bound on unobserved responses in Paper~4 (Atashbar 2026d), and the
+conclusion is the same in kind (what is not spanned by experience can only be bounded). No formal
+connection is claimed.
+\item The results have not yet been peer reviewed.
+\end{itemize}
+
+\section{How this work was carried out}
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
+his own tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
+step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
+results to pursue, set the standards of verification, and required independent re-derivations,
+exact computations and adversarial readings before a claim was kept. Under that direction the AI
+system was used to derive and check proofs, to write the programs, to run the computations and to
+draft the text. The proofs and the survey of the
+literature were each read again independently; these readings relied on the same AI system and may
+therefore share blind spots. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.
+
+\paragraph{Licence.} Text: CC BY 4.0. Programs: MIT License.
+
+\appendix
+
+\section{Proofs of Theorems 1, 2 and 4}
+
+\begin{pf}{Theorem 1}
+Any admissible $m$ satisfies $|m(\lams)-m_j|\le Ld_j$ and $0\le m\le1$. The maps
+$\lam\mapsto\min(1,\min_j(m_j+L\rho(\lam,\lam_j)))$ and
+$\lam\mapsto\max(0,\max_j(m_j-L\rho(\lam,\lam_j)))$ are $L$-Lipschitz (minima, maxima and
+truncations of $L$-Lipschitz functions), take values in $[0,1]$ (because $0\le m_j\le1$), pass
+through the data (because $|m_i-m_j|\le L\rho(\lam_i,\lam_j)$, which holds since the data come from
+a map of the class), and attain the end points at $\lams$; convex combinations of the two give the
+points in between. Half-width: it is at most $1/2$ because the interval lies in $[0,1]$, and at most
+$Ld$ because the nearest deployment $j^*$ contributes $m_{j^*}+Ld$ to the upper end and
+$m_{j^*}-Ld$ to the lower end.
+\end{pf}
+
+\begin{pf}{Theorem 2}
+$G$ is continuous, zero on $[0,Ld]$, strictly increasing beyond (the term of the nearest deployment,
+$n_j\ge1$) and unbounded, so $D_{c'}$ exists, is unique and exceeds $Ld$.
+
+\emph{Upper bound.} Put $D=D_{1/4}$, $a_j=(D-Ld_j)_+$, $S=\sum_in_ia_i$, $w_j=n_ja_j/S$. The bias is
+$\sum_jw_j(m(\lam_j)-m(\lams))$, at most $L\sum_jw_jd_j=D-\sum_jw_ja_j=D-c'/S$ in absolute value,
+with $c'=G(D)$ (on the support of $w$, $Ld_j=D-a_j$). The variance is at most
+$\sum_jw_j^2/(4n_j)=c'/(4S^2)$. So bias plus standard deviation is at most
+$D-(c'-\sqrt{c'}/2)/S=D$ for $c'=1/4$; the root mean squared error is at most bias plus standard
+deviation. The constant $1/2$ has error at most $1/2$.
+
+\emph{Lower bound.} Let $D_\ell=\min\{D_{1/32},1/4\}$ and
+$m_\pm(\lam)=1/2\pm(D_\ell-L\rho(\lam,\lams))_+$. Both are $L$-Lipschitz with values in
+$[1/4,3/4]$, and $m_+(\lams)-m_-(\lams)=2D_\ell$. With $a_j=(D_\ell-Ld_j)_+\le1/4$, the
+Kullback--Leibler divergence between Bernoulli laws with means $1/2+a_j$ and $1/2-a_j$ is
+$2a_j\log((1+2a_j)/(1-2a_j))\le16a_j^2$ (with $y=2a_j\le1/2$:
+$\log((1+y)/(1-y))\le2y/(1-y^2)\le4y$). The observations are independent, so the divergence between
+the two data laws is at most $16G(D_\ell)\le16G(D_{1/32})=1/2$, and their total variation distance
+$\mathrm{TV}$ is at most $1/2$ (Pinsker). By Le Cam's two-point inequality, for any estimator the
+sum of its two risks is at least $2D_\ell(1-\mathrm{TV})\ge D_\ell$, so the larger of the two is at
+least $D_\ell/2$.
+
+\emph{Ratio.} For $t\ge1$, $(tD-Ld_j)_+\ge t(D-Ld_j)_+$, so $G(tD)\ge t^2G(D)$; with $t=\sqrt8$,
+$D_{1/4}\le\sqrt8D_{1/32}$; if $D_{1/32}>1/4$ the upper bound $1/2$ is four times the lower bound
+$1/8$.
+
+\emph{Limits.} $G(Ld+y)\ge n_{j^*}y^2$ for the nearest deployment $j^*$, so
+$D_{c'}\le Ld+\sqrt{c'/n_{j^*}}$; for $L=0$, $G(D)=D^2\sum_jn_j$.
+\end{pf}
+
+\begin{pf}{Theorem 4}
+Upper bound. By Hoeffding's inequality and a union bound over the $|\St||\Ac|$ pairs, all empirical
+reward means are within $\eps_r$ of the truth with probability at least $1-\eta/2$. By the $\ell_1$
+deviation inequality of Weissman et al.\ (2003),
+$P(\nrm{\hat P-P}_1\ge\epsilon)\le(2^{|\St|}-2)\exp(-n\epsilon^2/2)$ for each row, and a union
+bound, all rows are within $\eps_P$ with probability at least $1-\eta/2$. On this event $\hat M_j$
+is within $(\eps_r,\eps_P)$ of $M_{\lam_j}$, which is within $(L_rd_j,L_Pd_j)$ of $M_{\lams}$; the
+triangle inequality and Theorem~3\,(a) give the first line. Second line: write
+$a_i'=\min\{a_i,1\}$, $x_i'=\min\{x_i,1\}$; then $\min\{a_1+a_2,1\}\le a_1'+a_2'$ and
+$\min\{x_1+x_2,1\}\le x_1'+x_2'$, so
+\[
+N(\min\{a_1+a_2,1\},\min\{x_1+x_2,1\})\le N(\min\{a_1+a_2,1\},x_1'+x_2')\le N(a_1'+a_2',x_1'+x_2')
+\]
+by (N1) (first in $x$, with first argument at most 1, then in $a$), and this is at most
+$N(a_1',x_1')+N(a_2',x_2')$ by (N2). The third line is (N3).
+
+Lower bound. First term: Theorem~3\,(b); the two maps give the same data law, so for any estimator
+the sum of the two expected errors is at least $2\rho_J(d)$. Second term: Theorem~2 applied to the
+members whose reward mean $m(\lam)$ is the same in every state and for every action, with Bernoulli
+rewards, and whose kernel does not depend on $\lam$: deployment $j$ then gives $n|\St||\Ac|$
+Bernoulli reward draws with mean $m(\lam_j)$, the next-state draws carry no information, and the
+value is $m(\lams)/(1-\delta)$.
+\end{pf}
+
+\begin{thebibliography}{99}
+\bibitem{ak18} Armstrong, T. B., and M. Kolesár (2018). Optimal inference in a class of regression
+models. \emph{Econometrica} 86(2), 655--683. doi:10.3982/ECTA14434.
+\bibitem{refA1} Atashbar, T. (2026a). Policy-Rule Counterfactuals after the Lucas Critique, Paper 1: When the policy instrument is also a signal. Zenodo, \url{https://doi.org/10.5281/zenodo.24672023}.
+\bibitem{refA2} Atashbar, T. (2026b). Policy-Rule Counterfactuals after the Lucas Critique, Paper 2: What a rule change requires at second order. Zenodo, \url{https://doi.org/10.5281/zenodo.24672186}.
+\bibitem{refA3} Atashbar, T. (2026c). Policy-Rule Counterfactuals after the Lucas Critique, Paper 3: Bounds on the speed and cost of acquiring credibility. Zenodo, \url{https://doi.org/10.5281/zenodo.24672313}.
+\bibitem{refA4} Atashbar, T. (2026d). Policy-Rule Counterfactuals after the Lucas Critique, Paper 4: Missing policy shocks, and what structure can and cannot buy. Zenodo, \url{https://doi.org/10.5281/zenodo.24684401}.
+\bibitem{refA5} Atashbar, T. (2026e). Weak Identification and the Limits of a Standard Test: The Subset Anderson--Rubin Test under a General Covariance (Policy-Rule Counterfactuals after the Lucas Critique, Paper 5). Zenodo, \url{https://doi.org/10.5281/zenodo.24702961}.
+\bibitem{basu} Basu, D., U. Das, B. Driss and U. Mukherjee (2026). Performative policy gradient:
+optimality in performative reinforcement learning. In \emph{Proceedings of the 43rd International
+Conference on Machine Learning} (ICML 2026), \emph{Proceedings of Machine Learning Research} 306,
+6939--6983.
+\bibitem{bell} Bell, J., L. Linsefors, C. Oesterheld and J. Skalse (2021). Reinforcement learning in
+Newcomblike environments. \emph{Advances in Neural Information Processing Systems} 34 (NeurIPS 2021).
+\bibitem{bm} Ben-Michael, E., D. J. Greiner, K. Imai and Z. Jiang (2021). Safe policy learning
+through extrapolation: application to pre-trial risk assessment. arXiv:2109.11679 (v4, 31 March
+2025).
+\bibitem{brain} Brainard, W. C. (1967). Uncertainty and the effectiveness of policy. \emph{American
+Economic Review} 57(2), 411--425.
+\bibitem{chan} Chandak, Y., S. Shankar, N. D. Bastian, B. Castro da Silva, E. Brunskill and
+P. S. Thomas (2022). Off-policy evaluation for action-dependent non-stationary environments.
+\emph{Advances in Neural Information Processing Systems} 35 (NeurIPS 2022); arXiv:2301.10330.
+\bibitem{don} Donoho, D. L. (1994). Statistical estimation and optimal recovery. \emph{Annals of
+Statistics} 22(1), 238--270.
+\bibitem{gjz} Guo, W., M. I. Jordan and A. Zhou (2022). Off-policy evaluation with policy-dependent
+optimization response. \emph{Advances in Neural Information Processing Systems} 35 (NeurIPS 2022);
+doi:10.52202/068431-2687; arXiv:2202.12958.
+\bibitem{hoef} Hoeffding, W. (1963). Probability inequalities for sums of bounded random variables.
+\emph{Journal of the American Statistical Association} 58(301), 13--30.
+doi:10.1080/01621459.1963.10500830.
+\bibitem{how} Howard, R. A. (1960). \emph{Dynamic Programming and Markov Processes}. As cited in
+Lobel and Parr (2024).
+\bibitem{ik} Ishihara, T., and T. Kitagawa (2021). Evidence aggregation for treatment choice.
+arXiv:2108.06473 (v1, 14 August 2021; v4, 22 September 2026).
+\bibitem{iy} Iyengar, G. (2005). Robust dynamic programming. \emph{Mathematics of Operations
+Research} 30(2).
+\bibitem{jzm} Jagadeesan, M., T. Zrnic and C. Mendler-Dünner (2022). Regret minimization with
+performative feedback. ICML 2022, \emph{Proceedings of Machine Learning Research} 162, 9760--9785;
+arXiv:2202.00628.
+\bibitem{jiang} Jiang, N. (2018). \emph{Notes on tabular methods}. Lecture notes. As cited in Lobel
+and Parr (2024), Appendix~A.
+\bibitem{ks} Kearns, M., and S. Singh (2002). Near-optimal reinforcement learning in polynomial
+time. \emph{Machine Learning} 49, 209--232.
+\bibitem{ksu} Khan, S., M. Saveski and J. Ugander (2024). Off-policy evaluation beyond overlap:
+partial identification through smoothness. arXiv:2305.11812v2 (8 March 2024).
+\bibitem{kum} Kumar, N., E. Derman, M. Geist, K. Levy and S. Mannor (2023). Policy gradient for
+rectangular robust Markov decision processes. \emph{Advances in Neural Information Processing
+Systems} 36 (NeurIPS 2023); arXiv:2301.13589v2.
+\bibitem{lz} Leeper, E. M., and T. Zha (2003). Modest policy interventions. \emph{Journal of
+Monetary Economics} 50(8), 1673--1700.
+\bibitem{lp} Lobel, S., and R. Parr (2024). An optimal tightness bound for the simulation lemma.
+Reinforcement Learning Conference (RLC) 2024; arXiv:2406.16249v2.
+\bibitem{luc} Lucas, R. E., Jr. (1976). Econometric policy evaluation: a critique.
+\emph{Carnegie-Rochester Conference Series on Public Policy} 1, 19--46. doi:10.1016/S0167-2231(76)80003-6.
+\bibitem{mtr} Mandal, D., S. Triantafyllou and G. Radanovic (2023). Performative reinforcement
+learning. ICML 2023, \emph{Proceedings of Machine Learning Research} 202; arXiv:2207.00046.
+\bibitem{mr} Mandal, D., and G. Radanovic (2025). Performative reinforcement learning with linear
+Markov decision process. AISTATS 2025, \emph{Proceedings of Machine Learning Research} 258;
+arXiv:2411.05234.
+\bibitem{man} Manski, C. F. (1990). Nonparametric bounds on treatment effects. \emph{American
+Economic Review} 80(2), 319--323.
+\bibitem{mcs} McShane, E. J. (1934). Extension of range of functions. \emph{Bulletin of the
+American Mathematical Society} 40(12), 837--842. doi:10.1090/S0002-9904-1934-05978-0.
+\bibitem{mdw} Mendler-Dünner, C., F. Ding and Y. Wang (2022). Anticipating performativity by
+predicting from predictions. \emph{Advances in Neural Information Processing Systems} 35
+(NeurIPS 2022); arXiv:2208.07331.
+\bibitem{mric} Micchelli, C. A., and T. J. Rivlin (1977). A survey of optimal recovery. In
+\emph{Optimal Estimation in Approximation Theory}. As cited in Donoho (1994), Section~10.
+\bibitem{neg} Nilim, A., and L. El Ghaoui (2005). Robust control of Markov decision processes with
+uncertain transition matrices. \emph{Operations Research} 53(5), 780--798. doi:10.1287/opre.1050.0216.
+\bibitem{per} Perdomo, J., T. Zrnic, C. Mendler-Dünner and M. Hardt (2020). Performative
+prediction. ICML 2020, \emph{Proceedings of Machine Learning Research} 119, 7599--7609; arXiv:2002.06673.
+\bibitem{rank} Rank, B., S. Triantafyllou, D. Mandal and G. Radanovic (2024). Performative
+reinforcement learning in gradually shifting environments. UAI 2024, \emph{Proceedings of Machine
+Learning Research} 244; arXiv:2402.09838.
+\bibitem{rud} Rudebusch, G. D. (2005). Assessing the Lucas critique in monetary policy models.
+\emph{Journal of Money, Credit and Banking} 37(2), 245--272.
+\bibitem{sack} Sack, B. (1998). Does the Fed act gradually? A VAR analysis. Finance and Economics
+Discussion Series 1998-17, Board of Governors of the Federal Reserve System. Published as
+\emph{Journal of Monetary Economics} 46(1) (2000), 229--256.
+\bibitem{sy} Sacks, J., and D. Ylvisaker (1978). Linear estimation for approximately linear models.
+\emph{Annals of Statistics} 6(5), 1122--1137. doi:10.1214/aos/1176344315.
+\bibitem{sims} Sims, C. A. (1982). Policy analysis with econometric models. \emph{Brookings Papers
+on Economic Activity} 1982(1), 107--152. doi:10.2307/2534318.
+\bibitem{tww} Traub, J. F., G. W. Wasilkowski and H. Woźniakowski (1983). \emph{Information,
+Uncertainty, Complexity}; and (1988) \emph{Information-Based Complexity}. As cited in Donoho
+(1994), Section~10.
+\bibitem{tbk} Turchetta, M., F. Berkenkamp and A. Krause (2016). Safe exploration in finite Markov
+decision processes with Gaussian processes. \emph{Advances in Neural Information Processing
+Systems} 29 (NIPS 2016), 4305--4313; arXiv:1606.04753.
+\bibitem{wei} Weissman, T., E. Ordentlich, G. Seroussi, S. Verdú and M. Weinberger (2003).
+Inequalities for the L1 deviation of the empirical distribution. HP Labs technical report.
+\bibitem{whi} Whitney, H. (1934). Analytic extensions of differentiable functions defined in closed
+sets. \emph{Transactions of the American Mathematical Society} 36(1), 63--89.
+doi:10.1090/S0002-9947-1934-1501735-3.
+\end{thebibliography}
+
+\end{document}

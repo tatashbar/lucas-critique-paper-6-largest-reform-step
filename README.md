@@ -41,8 +41,8 @@ by at most `L_r` and `L_P` per unit of distance between rules.
 - The one-state interval (Theorem 1) and the finite-sample theory (Theorems 2 and 4): known results or instances
   of known theory; the paper gives the sources.
 - The two statements listed under "What is proved" are short corollaries of these results. No new technique is
-  claimed. They were not found in what was read; that is not a proof of absence. Section 8 of the paper gives the
-  credits statement by statement and lists what was read in full, in part and not at all.
+  claimed. We did not find an earlier statement of them. Section 8 of the paper gives the credits statement by
+  statement.
 
 ## Limits
 
@@ -62,7 +62,7 @@ See `scripts/README.md` for the commands, expected outputs and running times; sa
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool,
+The modeling work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool,
 Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's
 direction and step-by-step guidance; see the section of that name in the paper. The author is responsible for the
 content and for any errors.

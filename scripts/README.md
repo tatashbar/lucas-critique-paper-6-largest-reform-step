@@ -8,7 +8,7 @@ to below normal, prints its seeds, and writes everything it prints to a text fil
 | Command | What it checks | Expected last line | Time |
 |---|---|---|---|
 | `python -X utf8 -B check_all_v2.py` | every formula of Theorems 1 to 4 and of Proposition 5, and every number of the examples; 275,537 checks, seeds 126101 to 126107 | `CHECK V2: ALL PASSED` | about 2 minutes |
-| `python -X utf8 -B check_reader2.py` | the same statements again, written independently of the first program for the second reading of the proofs; 346,273 checks, seeds 4120401 to 4120408 and 4120410 | `READER2 CHECK: ALL PASSED` | about 3 minutes |
+| `python -X utf8 -B check_reader2.py` | the same statements again, written independently of the first program; 346,273 checks, seeds 4120401 to 4120408 and 4120410 | `READER2 CHECK: ALL PASSED` | about 3 minutes |
 
 Arithmetic: exact rational (`fractions.Fraction`) wherever the statement is rational; floating point only where a
 logarithm, a square root or an exponential enters.
@@ -68,4 +68,4 @@ In the programs `Gam` is the bound written with the capital Greek letter gamma i
 - The "if" part of Proposition 5 (d) on a general geodesic space (checked on a line only).
 - The Monte Carlo run for Theorem 4 covers three small families, and the bound is far from tight there (largest
   error/bound 0.2155). It cannot detect a small error in the constants; the algebra checks do that.
-- Credits and the search of the literature.
+- Credits and the comparison with the literature.

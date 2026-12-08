@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Independent check of the statements of the paper (Theorems 1 to 4, Proposition 5), written for the second reading of the proofs, 4 December 2026.
+Second, independent check of the statements of the paper (Theorems 1 to 4, Proposition 5): every formula and inequality is recomputed from the statements, 4 December 2026.
 
-Written without looking at check_all_v2.py.  Pure Python, one process, exact
+Written independently of check_all_v2.py.  Pure Python, one process, exact
 rational arithmetic (fractions.Fraction) wherever the statement is rational.
 
 Run:   python -X utf8 -B check_reader2.py

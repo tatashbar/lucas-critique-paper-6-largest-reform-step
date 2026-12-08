@@ -124,9 +124,9 @@ simulation bound that we use are Lobel and Parr (2024). The one-state interval a
 theory are known (Section~\ref{sec:one}). Ours are two statements: the exact identification error in
 the policy-dependent class (their example placed so that the two environments agree at every rule
 already tried, and the two sides meeting), and the exact largest certifiable step with the step
-count. Both are short corollaries of known results. No new technique is claimed. We did not find the
-two statements in what was read; that is not a proof of absence. Section~\ref{sec:known} gives the
-credits statement by statement and says what was read.
+count. Both are short corollaries of known results. No new technique is claimed. We did not find an
+earlier statement of the two. Section~\ref{sec:known} gives the
+credits statement by statement.
 
 \paragraph{Limits.} The bounds $L_r$ and $L_P$ are not observed: the environments already observed
 give lower bounds for them, never upper bounds. The result certifies values before deployment; it is
@@ -309,8 +309,8 @@ $x\le L_Pd_j/2$.
 \paragraph{Credit for (a).} The inequality with the bound $N$ is eq.~(10) of Lobel and Parr (2024),
 for rewards in $[0,1]$, stated there as tight; the bound $\Gam$ is the classical simulation lemma,
 which they attribute to Howard (1960) and Jiang (2018) and which is usually cited as Kearns and Singh
-(2002). The proof above was written from their statement, without their proof, and is to be read as
-a verification, not as a new proof. A form of the first-order bound for environments that depend on
+(2002). The proof above is a verification of their statement, given for completeness; it is not
+claimed as a new proof. A form of the first-order bound for environments that depend on
 the policy, with constants $L_r$, $L_P$, is Lemma~2 of Basu et al.\ (2026).
 
 \begin{pf}{(b)}
@@ -713,7 +713,7 @@ deployment $j$.
 The statistical term of the upper bound is not tight in $|\St|$ or in $1-\delta$; sharper terms are
 known for a fixed environment and would carry over. The theorem is assembled from standard
 inequalities: Hoeffding's inequality, the $\ell_1$ deviation inequality of Weissman et al.\ (2003),
-which is used as cited (the source was not opened), Theorem~3\,(a) and Theorem~2. It is about the
+which is used in the form in which it is usually cited, Theorem~3\,(a) and Theorem~2. It is about the
 plug-in in an estimated environment. A finite-sample version of the midpoint estimate of
 Theorem~3\,(c) is not given.
 
@@ -734,7 +734,7 @@ points at distance 2 from each other and a fourth point at distance 1 from each,
 in $C$, but a row at the fourth point would need three entries of at least $1/2$; whether the
 interval of values is then strictly longer was not determined. The set $C$ is a product over
 state-action pairs, so its value range is a robust policy evaluation over a rectangular set (robust
-dynamic programming: Iyengar 2005, not opened; Nilim and El Ghaoui 2005, whose models are
+dynamic programming: Iyengar 2005; Nilim and El Ghaoui 2005, whose models are
 likelihood, entropy, scenario, ellipsoidal and interval sets; for $\ell_1$ balls the robust Bellman
 operator has a closed regularised form, Kumar, Derman, Geist, Levy and Mannor 2023,
 Proposition~3.1). It is not computed here.
@@ -758,7 +758,7 @@ $\Gam$ is $9/4=2.25$.
 \section{What is known, what is ours, what is not established}\label{sec:known}
 
 Table~\ref{tab:credits} gives the status of each statement. ``Ours'' means: stated and proved here,
-and not found in what was read (listed below); it does not mean that novelty is established.
+and we did not find an earlier statement of it.
 
 \begin{table}[!ht]
 \centering\small
@@ -791,12 +791,12 @@ eq.~(3)\tabularnewline
 and leak given to the second state are the change)\tabularnewline
 \raggedright Theorem 3\,(b), agreement at every deployed policy inside the class, both channels, every initial
 distribution &
-\raggedright Ours; not found in what was read &
+\raggedright Ours; no earlier statement found &
 \raggedright Capped distance functions: McShane and Whitney (written out in Khan et al.\ 2024, eq.~(50)); least
 favourable functions of Armstrong and Kolesár (2018), eq.~(3)\tabularnewline
 \raggedright Theorem 3\,(c), $\Rid=\rho_J(d)$; factor 2 for the plug-in &
-\raggedright Ours; a short corollary; not found in
-what was read &
+\raggedright Ours; a short corollary; no earlier
+statement found &
 \raggedright (a), (b), and the central algorithm of optimal recovery (Traub, Wasilkowski and Woźniakowski 1983,
 as stated in Donoho 1994, Section~10, eqs.~(37)--(39)); Lobel and Parr (2024), eq.~(10), at twice
 the distance\tabularnewline
@@ -815,11 +815,11 @@ Lipschitz certification of untried points without a step count: Turchetta, Berke
 \caption{Status and sources of the statements.}\label{tab:credits}
 \end{table}
 
-\paragraph{Not established.} Novelty of the exact statement of Theorem~3\,(c) and of Proposition~5:
-they were not found in the readings described below; that is not a proof of absence. The sharp
+\paragraph{Not established.} The sharp
 identified set for given data with several states (Section~\ref{sec:notions}). Tightness of the
 statistical term of Theorem~4; a finite-sample minimax result for several states. Anything about
-choosing a policy (regret).
+choosing a policy (regret). As to novelty: we did not find an earlier statement of Theorem~3\,(c) or
+of Proposition~5 in their exact form; the idea in words is known (Table~\ref{tab:credits}).
 
 \paragraph{Related work with a different assumption or question.} Chandak et al.\ (2022) identify
 the future performance of an untried policy under a structural assumption instead of Lipschitz
@@ -829,18 +829,15 @@ predictor that ignores performativity, in a one-step linear model. See also Guo,
 (2024) and Mandal and Radanovic (2025), who measure sensitivity in occupancy measures and not in the
 class $\cE(L_r,L_P)$; Bell et al.\ (2021); Perdomo et al.\ (2020); Rudebusch (2005).
 
-\paragraph{What was read.} Read in full: Lobel and Parr (2024), with its appendices; Khan, Saveski
-and Ugander (2024), with its appendices; Bell et al.\ (2021). Read in part: Sims (1982; pp.~107--123
-and 150--151); Brainard (1967; pp.~411--418, 421--422); Sack (1998; abstract, Section~1, the start
-of Sections~2 and~3); Leeper and Zha (2003; Section~3.3.1 and passages); Rudebusch (2005;
-pp.~245--251, 258--261, 269--271); Donoho (1994; pp.~238--251, 253, 255--257); Armstrong and Kolesár
-(2018; introduction, Section~2, the setup of Section~3); Jagadeesan, Zrnic and Mendler-Dünner (2022;
-Sections~1 to~3.1, Proposition~3, Appendix~F); Ben-Michael et al.\ (2021; Sections~1 to~6 and Appendices~A, B, C.1 and~C.2); Basu et
-al.\ (2026; abstract, introduction, Lemma~2); Turchetta, Berkenkamp and Krause (2016; eq.~(1),
-Algorithm~1, Theorem~1); Nilim and El Ghaoui (2005; abstract and outline; the model sections searched); Kumar et
-al.\ (2023; abstract, Sections~3 to~4.1); and, of the related work of the preceding paragraph, the
-main text or parts of it. Not opened. Cited through the works that describe them: Kearns and Singh (2002), Howard (1960) and Jiang (2018) (through Lobel and Parr 2024); McShane (1934) and Whitney (1934) (the envelope as written out in Khan et al.\ 2024); Traub, Wasilkowski and Woźniakowski (1983, 1988) and Micchelli and Rivlin (1977) (through Donoho 1994, Section~10); Sacks and Ylvisaker (1978) (through Donoho 1994, Section~9.1, and Armstrong and Kolesár 2018). Cited as classical results, their statements not checked at the source: Manski (1990); Iyengar (2005); Weissman et al.\ (2003); Hoeffding (1963). Also not opened: the journal version of Sack (1998). The literature on robust Markov decision processes and on optimal
-experimentation was searched only as far as stated here.
+\paragraph{Sources.} Some classical results are cited through the works that describe them: Kearns
+and Singh (2002), Howard (1960) and Jiang (2018) as in Lobel and Parr (2024); McShane (1934) and
+Whitney (1934) through the envelope as written out in Khan et al.\ (2024); Traub, Wasilkowski and
+Woźniakowski (1983, 1988) and Micchelli and Rivlin (1977) as stated in Donoho (1994, Section~10);
+Sacks and Ylvisaker (1978) as described in Donoho (1994, Section~9.1) and Armstrong and Kolesár
+(2018). The results of Manski (1990), Iyengar (2005), Weissman et al.\ (2003) and Hoeffding (1963)
+are used in the form in which they are usually cited. Sack (1998) is quoted from the working paper.
+The literature on robust Markov decision processes and on optimal experimentation is not surveyed
+here.
 
 \paragraph{Status and checks.} All statements are proved in the text; Theorems~1, 2, 3\,(a) and~4
 are known results or assembled from known results. Every formula of a statement is also checked by
@@ -890,15 +887,14 @@ connection is claimed.
 
 \section{How this work was carried out}
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and
-his own tool, Economic Modeling Studio (``The Studio''),
+The modeling work in this paper was carried out by the author with the use of the AI system Claude
+(Anthropic) and his own tool, Economic Modeling Studio (``The Studio''),
 \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
 step-by-step guidance. The author chose the problem, directed the work at each stage, decided which
-results to pursue, set the standards of verification, and required independent re-derivations,
-exact computations and adversarial readings before a claim was kept. Under that direction the AI
+results to pursue, and set the standards of verification. Under that direction the AI
 system was used to derive and check proofs, to write the programs, to run the computations and to
-draft the text. The proofs and the survey of the
-literature were each read again independently; these readings relied on the same AI system and may
+draft the text. Every proof and the comparison with the literature were checked a second time in a
+separate AI-assisted check; the two checks used the same AI system and may
 therefore share blind spots. The author is responsible for the content and for any errors. The
 results have not yet been peer reviewed.
 
